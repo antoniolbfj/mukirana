@@ -1,7 +1,6 @@
 {
-  "status": "implemented and tested; clasp authentication required for publication",
-  "productionVersion": 61,
-  "plannedVersion": 62,
+  "status": "published and independently verified",
+  "productionVersion": 62,
   "financialWrites": 0,
   "databaseChanges": false,
   "runtimeChanged": [
@@ -73,5 +72,14 @@
     "phone claro",
     "desktop escuro"
   ],
-  "homologation": "pending authenticated user test"
+  "homologation": "pending authenticated user test",
+  "version": 62,
+  "immutableAppsScriptVersion": {
+    "version": 62,
+    "files": 74,
+    "sourceCommit": "34a79b21ddd9c494bd4a09d7b5a556a4b1c8ee4f",
+    "bytesAndSha256": "PASS",
+    "missing": 0,
+    "extra": 0
+  }
 }

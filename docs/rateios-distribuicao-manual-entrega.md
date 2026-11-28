@@ -1,8 +1,9 @@
 # Rateio com distribuição manual
 
-Implementado e validado. A publicação depende de restabelecer a autenticação do
-clasp neste ambiente; produção e avaliação permanecem na versão 61 até a confirmação
-no registro de publicação. Nenhuma migração ou alteração financeira é necessária.
+Implementado, validado e publicado na versão 62 em produção e avaliação. A
+autenticação do clasp foi restabelecida pelo usuário. Os 74 arquivos da versão
+imutável foram baixados e comparados por bytes/SHA-256 com o commit 34a79b2.
+Ver o registro de publicação. Não houve migração nem alteração financeira.
 
 O formulário preserva o valor digitado para cada participante. O preenchimento
 padrão é por valores, sem sugerir automaticamente metade para cada pessoa. Alterar

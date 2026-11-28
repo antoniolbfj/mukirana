@@ -6,8 +6,9 @@ Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 Distribuição manual de rateios implementada e validada em 162 verificações. A
 interface preserva cada parte, informa valor faltante/excedente e só divide
-igualmente por ação explícita. Rascunhos e edição preservam valores. A publicação
-aguarda restabelecer a autenticação do clasp; produção/avaliação ainda na v61.
+igualmente por ação explícita. Rascunhos e edição preservam valores. Publicada na v62 em produção e avaliação, com download independente da versão
+imutável e correspondência de 74 arquivos por bytes/SHA-256. Homologação de uso
+permanece pendente.
 Ver [entrega](rateios-distribuicao-manual-entrega.md).
 
 ## Entrega vigente
@@ -18,7 +19,8 @@ de Rateios/Acertos/Painel/Metas foi publicada na v41; a correção da categoriza
 pessoal foi publicada separadamente na v42. O refinamento visual seguinte acrescenta
 Claro/Escuro/Sépia e componentes comuns na v44, preservando as regras da correção.
 O Painel oficial refinado foi publicado na v45. Produção e avaliação vigentes:
-**versão 61**, com quitação vinculada e créditos menos débitos do
+**versão 62**, com distribuição manual de rateios, indicação do valor faltante/
+excedente e quitação vinculada com créditos menos débitos do
 rateio pessoal no Painel, lista e modal. Mês/histórico seguem Saldo anterior.
 A composição inclui as partes e cada acerto uma única vez. Preserva aceite protegido contra duplicidade,
 saldos devedor/credor unificados por mês e pagamento de fatura como transferência parcial/integral/crédito

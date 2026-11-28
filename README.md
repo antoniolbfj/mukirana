@@ -6,9 +6,15 @@ aprimorar sua experiência de uso a partir dessa versão.
 
 ## Rodada atual
 
+Produção e avaliação na **v62**: distribuição manual do rateio preserva cada parte
+e indica quanto falta/excede o total. A ação Igual é explícita; rascunhos e edição
+conservam os valores. Foram 162 verificações e conferência independente dos 74
+arquivos imutáveis. Ver [entrega](docs/rateios-distribuicao-manual-entrega.md) e
+[publicação](docs/rateios-distribuicao-manual-publicacao.json).
+
 Quitação do rateio vinculada ao mesmo acerto, com composição pessoal no Painel,
 lista e modal; mês ou histórico conforme Saldo anterior. Lançamentos especiais e
-faturas vinculadas aparecem em Rateados. Publicação v61 conferida por download
+faturas vinculadas aparecem em Rateados. A base v61 foi conferida por download
 imutável independente. Ver [entrega](docs/rateios-quitacao-entrega.md) e
 [publicação](docs/rateios-quitacao-publicacao.json).
 
@@ -19,7 +25,7 @@ modal; o Painel inclui Saldo das contas e cards em uma ou duas colunas.
 O Painel segue cinco linhas e o saldo devedor do rateio respeita o fim do mês
 escolhido. **Ainda posso gastar** agora desconta os compromissos de rateio,
 sem repetir o desconto quando o pagamento é registrado. As subcategorias
-começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v61.
+começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v62.
 A disponibilidade respeita o mesmo escopo em todas as telas e inclui as previsões
 de recebimento dos rateios. Saldo anterior controla mês/histórico também nos
 cards de resultados. Os cards de Rateios mostram créditos menos débitos das partes e dos acertos

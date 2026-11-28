@@ -1,0 +1,123 @@
+{
+  "status": "published and independently verified",
+  "version": 62,
+  "sourceCommit": "34a79b21ddd9c494bd4a09d7b5a556a4b1c8ee4f",
+  "publishedAt": "2026-11-28T01:01:28.870874+00:00",
+  "scriptId": "1ySSYm83KZiFi_1nT-cgsPFtN8in5lvHQocl856b0XzLz303USM-c-2Fd",
+  "supabaseProject": "wcczkultokrypdfimbsh",
+  "databaseChanges": false,
+  "productionFinancialWrites": 0,
+  "runtimeFileCount": 74,
+  "changedRuntimeFromV61": [
+    "Lancamentos_Novo_Client.html"
+  ],
+  "production": {
+    "deploymentId": "AKfycbwGr4qlPunBsone1CXhlbNhHHL_4TeqERmgFtAHrE7HbOPu6baECBQFEsyCRM18tJSz",
+    "version": 62
+  },
+  "evaluation": {
+    "deploymentId": "AKfycbwfdVNi6mnDWpkDUbYVAYvMj_MbfCWtbcyptd_5MlgreYnI20xp3L-CPWsz1cB6DXzS",
+    "version": 62
+  },
+  "httpChecks": [
+    {
+      "deployment": "production",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    },
+    {
+      "deployment": "evaluation",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    }
+  ],
+  "checks": {
+    "status": "published and independently verified",
+    "productionVersion": 62,
+    "financialWrites": 0,
+    "databaseChanges": false,
+    "runtimeChanged": [
+      "Lancamentos_Novo_Client.html"
+    ],
+    "browser": [
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      }
+    ],
+    "browserChecks": 162,
+    "renderedBundleSyntax": {
+      "bundles": 7,
+      "scripts": 13,
+      "result": "PASS"
+    },
+    "visualReview": [
+      "phone claro",
+      "desktop escuro"
+    ],
+    "homologation": "pending authenticated user test",
+    "version": 62,
+    "immutableAppsScriptVersion": {
+      "version": 62,
+      "files": 74,
+      "sourceCommit": "34a79b21ddd9c494bd4a09d7b5a556a4b1c8ee4f",
+      "bytesAndSha256": "PASS",
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "homologation": "pending authenticated user test",
+  "verification": "Remote HEAD before push matched all 74 v61 source hashes. Independent immutable v62 clone matches source commit by bytes/SHA-256 with no missing/extra files. Both deployment IDs confirmed @62. HTTP requires Google login; authenticated functional test not claimed."
+}
