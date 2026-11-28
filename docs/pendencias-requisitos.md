@@ -1,6 +1,14 @@
 # Pendências da base atual — Mukirana
 
-Atualizado em 27/10/2026. Supabase `wcczkultokrypdfimbsh`.
+Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
+
+## Correção mais recente
+
+Distribuição manual de rateios implementada e validada em 162 verificações. A
+interface preserva cada parte, informa valor faltante/excedente e só divide
+igualmente por ação explícita. Rascunhos e edição preservam valores. A publicação
+aguarda restabelecer a autenticação do clasp; produção/avaliação ainda na v61.
+Ver [entrega](rateios-distribuicao-manual-entrega.md).
 
 ## Entrega vigente
 
@@ -160,7 +168,13 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** validar a correção de categorias/metas e os três temas,
+1. **Homologar a rodada:** após a publicação, conferir também a distribuição manual
+   de rateios por valor/percentual, diferença faltante/excedente, alteração do total
+   e participantes sem redistribuição, rascunhos e edição de partes desiguais.
+   Validar a correção de categorias/metas e os três temas,
+   além das funcionalidades recentes.
+
+   Validar também: validar a correção de categorias/metas e os três temas,
    além das funcionalidades novas de Contas, Lançamentos, Rateios/Acertos, Painel
    e Metas, em computador/tablet e smartphone. Conferir o Painel oficial conectado
    (semáforo, patrimônio, rateios e títulos) com os dados reais. Sua implementação
