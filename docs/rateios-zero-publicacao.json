@@ -1,0 +1,158 @@
+{
+  "status": "published and independently verified",
+  "version": 65,
+  "sourceCommit": "c14f1c3a63da4a38333fb15cbbc29cf46f34c7d5",
+  "publishedAt": "2026-11-28T02:21:41.611356+00:00",
+  "scriptId": "1ySSYm83KZiFi_1nT-cgsPFtN8in5lvHQocl856b0XzLz303USM-c-2Fd",
+  "supabaseProject": "wcczkultokrypdfimbsh",
+  "databaseChanges": true,
+  "migration": "20261128020254_rateios_v18_zero_participation",
+  "productionFinancialWrites": 0,
+  "runtimeFileCount": 74,
+  "changedRuntimeFromV63": [
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Controller.js"
+  ],
+  "production": {
+    "deploymentId": "AKfycbwGr4qlPunBsone1CXhlbNhHHL_4TeqERmgFtAHrE7HbOPu6baECBQFEsyCRM18tJSz",
+    "version": 65
+  },
+  "evaluation": {
+    "deploymentId": "AKfycbwfdVNi6mnDWpkDUbYVAYvMj_MbfCWtbcyptd_5MlgreYnI20xp3L-CPWsz1cB6DXzS",
+    "version": 65
+  },
+  "httpChecks": [
+    {
+      "deployment": "production",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    },
+    {
+      "deployment": "evaluation",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    }
+  ],
+  "checks": {
+    "status": "published and independently verified",
+    "productionVersion": 65,
+    "runtimeChanged": [
+      "Lancamentos_Novo_Client.html",
+      "Lancamentos_Novo_Controller.js"
+    ],
+    "migration": "20261128020254_rateios_v18_zero_participation",
+    "migrationApplied": true,
+    "existingFinancialWrites": 0,
+    "financialPreservation": "full-row hashes asserted inside migration transaction",
+    "remoteFunctionVerification": {
+      "functions": 2,
+      "exactTargetedChanges": true,
+      "invokerAndServicePermissionsPreserved": true,
+      "sameAdvisorBaseline": true
+    },
+    "baseline": {
+      "version": 63,
+      "zeroShareRejected": true,
+      "failedWriteRolledBack": true,
+      "result": "BUG REPRODUCED"
+    },
+    "backend": {
+      "checks": 66,
+      "result": "PASS"
+    },
+    "browser": [
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "checks": 16,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "checks": 16,
+        "result": "PASS"
+      }
+    ],
+    "browserChecks": 144,
+    "regressions": {
+      "rateios": 63,
+      "filters": 41,
+      "availability": 19,
+      "totals": 21,
+      "manualDistribution": 18,
+      "result": "PASS"
+    },
+    "renderedBundleSyntax": {
+      "bundles": 7,
+      "scripts": 13,
+      "result": "PASS"
+    },
+    "homologation": "pending authenticated user test",
+    "exactInstallmentArithmetic": {
+      "checks": 207,
+      "result": "PASS",
+      "oracle": "independent BigInt rational reference in Node; Apps Script uses bounded safe integer division"
+    },
+    "discardedCandidate": {
+      "version": 64,
+      "promoted": false,
+      "reason": "server parser rejected initial BigInt syntax before push; version matches previous v63 sources"
+    },
+    "version": 65,
+    "immutableAppsScriptVersion": {
+      "version": 65,
+      "files": 74,
+      "sourceCommit": "c14f1c3a63da4a38333fb15cbbc29cf46f34c7d5",
+      "bytesAndSha256": "PASS",
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "homologation": "pending authenticated user test",
+  "verification": "Successful clasp push confirmed before immutable v65 creation. Independent immutable clone matches 74 runtime sources from source commit by bytes and SHA-256, with no missing/extra files. Evaluation and production confirmed @65. Discarded v64 matches previous v63 and was never promoted. Database function changes were read back and verified; full-row hashes and invoker/service ACL preserved. HTTP requires Google login; authenticated functional test not claimed."
+}

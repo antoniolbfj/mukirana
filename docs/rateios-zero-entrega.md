@@ -1,8 +1,11 @@
 # Rateio com parte zero
 
-Implementado e validado, com publicação da aplicação em preparação. A migração
-20261128020254_rateios_v18_zero_participation já foi aplicada na base vigente.
-Nenhum registro financeiro existente foi alterado.
+Implementado, validado e publicado em produção e avaliação na **versão 65**,
+com 74 fontes idênticas por bytes/SHA-256 ao commit `c14f1c3`, conferidas por
+clone independente da versão imutável. A migração
+20261128020254_rateios_v18_zero_participation foi aplicada na base vigente.
+Nenhum registro financeiro existente foi alterado. Ver [publicação](rateios-zero-publicacao.json)
+e [verificações](rateios-zero-verificacao-v65.json). Homologação de uso pendente.
 
 Uma pessoa pode pagar toda a despesa sem assumir parte do consumo. Exemplo
 fictício: Pessoa A paga R$ 100 para Pessoa B. O rateio é A = R$ 0 / 0% e

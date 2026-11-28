@@ -4,10 +4,12 @@ Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 ## Correção mais recente
 
-Rateios 0%/100% e 100%/0% implementados e validados, incluindo tela, gravação,
-aprovação, parcelamentos e recorrências. Migração aplicada com dados financeiros
-existentes e permissões preservados. Aplicação em preparação para publicação;
-produção/avaliação ainda na v63. Ver [entrega](rateios-zero-entrega.md).
+Rateios 0%/100% e 100%/0% implementados, validados e publicados na **v65** em
+produção/avaliação, incluindo tela, gravação, aprovação, parcelamentos e recorrências.
+Migração aplicada com dados financeiros existentes e permissões preservados.
+74 fontes conferidas por clone independente; 66 verificações de backend, 144 de
+interface, 207 do cálculo de parcelas e 162 regressões aprovadas. Homologação de uso
+pendente. Ver [entrega](rateios-zero-entrega.md) e [publicação](rateios-zero-publicacao.json).
 
 ## Entrega vigente
 
@@ -17,7 +19,7 @@ de Rateios/Acertos/Painel/Metas foi publicada na v41; a correção da categoriza
 pessoal foi publicada separadamente na v42. O refinamento visual seguinte acrescenta
 Claro/Escuro/Sépia e componentes comuns na v44, preservando as regras da correção.
 O Painel oficial refinado foi publicado na v45. Produção e avaliação vigentes:
-**versão 63**, com filtros por cartão/portador e participante do rateio,
+**versão 65**, aceitando rateio com partes zero e preservando filtros por cartão/portador e participante do rateio,
 distribuição manual de rateios, indicação do valor faltante/
 excedente e quitação vinculada com créditos menos débitos do
 rateio pessoal no Painel, lista e modal. Mês/histórico seguem Saldo anterior.
@@ -30,7 +32,9 @@ cálculo global consistente, transferências previstas em Contas,
 recebíveis de rateio na previsão e mês/histórico seguindo a checkbox em todos os
 indicadores desta rodada. Preserva seletores de subcategoria acessíveis pelo
 teclado, fatura contextual e modais. Publicação conferida em
-`rateios-filtro-totais-publicacao.json`. A versão59 protegeu o aceite de rateios;
+`rateios-zero-publicacao.json`. A versão63 corrigiu filtros de cartões/participantes;
+a versão62 preservou distribuição manual; a versão61 corrigiu quitação mensal/histórica;
+a versão60 corrigiu filtro/totais; a versão59 protegeu o aceite de rateios;
 a versão58 simplificou pagamentos de faturas;
 a versão57 retirou Favoritos;
 a versão56 refinou o UX de smartphones;

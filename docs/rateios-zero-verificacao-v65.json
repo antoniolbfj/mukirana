@@ -1,7 +1,6 @@
 {
-  "status": "implemented and tested; application publication pending",
-  "plannedVersion": 65,
-  "productionVersion": 63,
+  "status": "published and independently verified",
+  "productionVersion": 65,
   "runtimeChanged": [
     "Lancamentos_Novo_Client.html",
     "Lancamentos_Novo_Controller.js"
@@ -106,5 +105,14 @@
     "version": 64,
     "promoted": false,
     "reason": "server parser rejected initial BigInt syntax before push; version matches previous v63 sources"
+  },
+  "version": 65,
+  "immutableAppsScriptVersion": {
+    "version": 65,
+    "files": 74,
+    "sourceCommit": "c14f1c3a63da4a38333fb15cbbc29cf46f34c7d5",
+    "bytesAndSha256": "PASS",
+    "missing": 0,
+    "extra": 0
   }
 }

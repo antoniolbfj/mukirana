@@ -6,7 +6,14 @@ aprimorar sua experiência de uso a partir dessa versão.
 
 ## Rodada atual
 
-Produção e avaliação na **v63**: Lançamentos filtra por **Cartão / portador** e
+Produção e avaliação na **v65**: rateios aceitam 0%/100% e 100%/0%, em Valores
+e Percentuais, sem redistribuição automática. Preservam partes zero em edição,
+rascunhos, parcelas e recorrências; quitação e consumo permanecem corretos.
+Migração aplicada com dados existentes e permissões preservados; 74 fontes
+conferidas por clone independente. Homologação de uso pendente. Ver
+[entrega](docs/rateios-zero-entrega.md) e [publicação](docs/rateios-zero-publicacao.json).
+
+Base anterior **v63**: Lançamentos filtra por **Cartão / portador** e
 **Rateado com**, incluindo compras autorizadas do adicional na lista geral e
 resultado global alinhado. As compras de consulta não criam outra saída financeira.
 Ver [entrega](docs/lancamentos-filtros-cartoes-rateios-entrega.md) e
@@ -31,7 +38,7 @@ modal; o Painel inclui Saldo das contas e cards em uma ou duas colunas.
 O Painel segue cinco linhas e o saldo devedor do rateio respeita o fim do mês
 escolhido. **Ainda posso gastar** agora desconta os compromissos de rateio,
 sem repetir o desconto quando o pagamento é registrado. As subcategorias
-começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v63.
+começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v65.
 A disponibilidade respeita o mesmo escopo em todas as telas e inclui as previsões
 de recebimento dos rateios. Saldo anterior controla mês/histórico também nos
 cards de resultados. Os cards de Rateios mostram créditos menos débitos das partes e dos acertos
