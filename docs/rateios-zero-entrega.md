@@ -42,6 +42,10 @@ interface nas nove combinações de dispositivo/tema; regressões de Rateios (63
 filtros (41), disponibilidade (19), totais (21) e distribuição manual (18). Os testes
 cobrem aprovação, caixa/consumo, parcelas, recorrências, centavos, IDs estáveis,
 liquidação sem duplicidade e rejeição de partes negativas/inválidas/não autorizadas.
+Outras 207 comparações com um oráculo racional independente confirmam centavos
+exatos até o limite monetário aceito. O servidor usa aritmética inteira segura
+compatível com o runtime do Apps Script, sem produtos fora do limite exato.
+A candidata v64 conserva os fontes da v63 e não foi promovida.
 A verificação legada consulta explicitamente o histórico ao procurar um lançamento
 de outro mês, tornando a regressão independente do mês corrente.
 

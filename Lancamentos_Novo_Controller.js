@@ -108,13 +108,19 @@ const LancamentosNovo_ = {
     return dates;
   },
   portions: function(total,remaining){
-    const amount=BigInt(total),sum=remaining.reduce((n,p)=>n+BigInt(p.cents),0n);
-    if(amount<=0n||amount>sum)throw new Error('Confira as partes do parcelamento.');
-    const row=remaining.map(p=>({id:p.id,cents:amount*BigInt(p.cents)/sum}));
-    const order=remaining.map((p,i)=>({i,remainder:amount*BigInt(p.cents)%sum})).sort((a,b)=>a.remainder===b.remainder?a.i-b.i:a.remainder>b.remainder?-1:1);
-    const missing=Number(amount-row.reduce((n,p)=>n+p.cents,0n));for(let i=0;i<missing;i++)row[order[i].i].cents++;
-    if(row.some((p,i)=>p.cents<0n||p.cents>BigInt(remaining[i].cents)))throw new Error('Confira as partes do parcelamento.');
-    return row.map(p=>({id:p.id,cents:String(p.cents)}));
+    const amount=Number(total),weights=remaining.map(p=>Number(p.cents)),sum=weights.reduce((n,value)=>n+value,0);
+    if(!Number.isSafeInteger(amount)||!Number.isSafeInteger(sum)||amount<=0||amount>sum||sum>99999999999999||weights.some(w=>!Number.isSafeInteger(w)||w<0))throw new Error('Confira as partes do parcelamento.');
+    // Divisão ponderada exata sem produto grande ou sintaxe BigInt no Apps Script.
+    // O resto intermediário fica abaixo de 3 * sum, dentro do limite inteiro seguro.
+    const bits=amount.toString(2),parts=weights.map((weight,i)=>{
+      let cents=0,remainder=0;
+      for(const bit of bits){remainder=remainder*2+(bit==='1'?weight:0);const carry=Math.floor(remainder/sum);cents=cents*2+carry;remainder-=carry*sum;}
+      return {id:remaining[i].id,cents,remainder,i};
+    });
+    const order=[...parts].sort((a,b)=>b.remainder-a.remainder||a.i-b.i),missing=amount-parts.reduce((n,p)=>n+p.cents,0);
+    for(let i=0;i<missing;i++)order[i].cents++;
+    if(parts.some((p,i)=>p.cents<0||p.cents>weights[i]))throw new Error('Confira as partes do parcelamento.');
+    return parts.map(p=>({id:p.id,cents:String(p.cents)}));
   },
   childId: function(id,index){if(index===0)return id;const hex=id.replace(/-/g,'').slice(0,24)+((parseInt(id.replace(/-/g,'').slice(24),16)+index)>>>0).toString(16).padStart(8,'0');return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);}
 };

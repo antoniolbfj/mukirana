@@ -1,6 +1,6 @@
 {
   "status": "implemented and tested; application publication pending",
-  "plannedVersion": 64,
+  "plannedVersion": 65,
   "productionVersion": 63,
   "runtimeChanged": [
     "Lancamentos_Novo_Client.html",
@@ -96,5 +96,15 @@
     "scripts": 13,
     "result": "PASS"
   },
-  "homologation": "pending authenticated user test"
+  "homologation": "pending authenticated user test",
+  "exactInstallmentArithmetic": {
+    "checks": 207,
+    "result": "PASS",
+    "oracle": "independent BigInt rational reference in Node; Apps Script uses bounded safe integer division"
+  },
+  "discardedCandidate": {
+    "version": 64,
+    "promoted": false,
+    "reason": "server parser rejected initial BigInt syntax before push; version matches previous v63 sources"
+  }
 }

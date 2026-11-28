@@ -1,5 +1,5 @@
 {
-  "plannedVersion": 64,
+  "plannedVersion": 65,
   "fileCount": 74,
   "sha256": {
     "App_Database.js": "bbd3da1400baba5985f9e6fa1c3865db7c8410eaa2132109711d3fbd4d8ac366",
@@ -43,7 +43,7 @@
     "Lancamentos_Model.js": "057d9a1c84c4e7adb0275ed2cd6104905aeecd47c284a5f4994b28427f30ddfc",
     "Lancamentos_Novo_App.html": "bf72f51738ab296f20a1a38a5bf60bddfc1151446c4961101269a9f7e3ae1c7d",
     "Lancamentos_Novo_Client.html": "af3d92444ddbed5e036cb17dd0375cfb95ad9edd697f32cc2741ab22be3eb35a",
-    "Lancamentos_Novo_Controller.js": "f1f7d7a47127c6073c4a32db3d256529b6b6951f618bf3474a194877c22ab358",
+    "Lancamentos_Novo_Controller.js": "118fdbc890d6654ef0fc2a826022c805e629f286965f81b15e149660d7689e92",
     "Lancamentos_Novo_Regras.js": "ea77febe62e8f2304a1fb1b71ac0ffaf9fdbe590f0a30e21beae9fe1468f259a",
     "Lancamentos_Novo_View.html": "78e0c3959442773d2a3d9a76d0a8bc46e4986645fc136fbb7688f474452363c1",
     "Login_Controller.js": "1dc2b317bbc6ec8767b8889bd6ad9f5d06ca86281bdcb54f15bbc00cf82417d6",
