@@ -1,0 +1,141 @@
+{
+  "status": "implemented and tested; publication pending",
+  "plannedVersion": 63,
+  "productionVersion": 62,
+  "runtimeChanged": [
+    "Lancamentos_Contexto_Controller.js",
+    "Lancamentos_Hub_Client.html",
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Controller.js",
+    "Lancamentos_Novo_Regras.js",
+    "Lancamentos_Novo_View.html",
+    "Rateios_Novo_Client.html",
+    "Saldo_Global_Client.html"
+  ],
+  "databaseChanges": false,
+  "financialWrites": 0,
+  "baseline": {
+    "version": 62,
+    "additionalPurchaseHidden": true,
+    "noCardDimension": true,
+    "noParticipantDimension": true,
+    "result": "BUG REPRODUCED"
+  },
+  "filterRules": {
+    "checks": 41,
+    "result": "PASS"
+  },
+  "browser": [
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "checks": 17,
+      "actors": [
+        "titular",
+        "additional"
+      ],
+      "result": "PASS"
+    }
+  ],
+  "browserChecks": 153,
+  "availabilityRegression": {
+    "checks": 19,
+    "result": "PASS"
+  },
+  "previousTotalsRegression": {
+    "checks": 21,
+    "result": "PASS"
+  },
+  "manualDistributionRegression": {
+    "device": "phone",
+    "theme": "escuro",
+    "checks": 18,
+    "result": "PASS"
+  },
+  "renderedBundleSyntax": {
+    "bundles": 7,
+    "scripts": 13,
+    "result": "PASS"
+  },
+  "homologation": "pending authenticated user test"
+}

@@ -45,15 +45,22 @@ const LancamentosNovo_ = {
       }
     });
   },
-  rows: function(data){
-    const core=this.core(),accounts={},categories={},projects={},result=[];
+  rows: function(data,options){
+    const core=this.core(),accounts={},categories={},projects={},result=[],settlementLinks=new Map();
+    for(const s of data.rateios?.settlements||[]){settlementLinks.set('settlement:'+s.id,s);if(s.ownEntry)settlementLinks.set('entry:'+s.ownEntry,s);if(s.invoicePaymentId)settlementLinks.set('entry:'+s.invoicePaymentId,s);}
     data.accounts.forEach(function(a){accounts[a.id]=a;});data.categories.forEach(function(c){categories[c.id]=c;});data.projects.forEach(function(p){projects[p.id]=p;});
     function categoryPath(id){let seen={},path=[],c=categories[id];while(c&&c.parent&&!seen[c.parent]){seen[c.parent]=true;path.push(c.parent);c=categories[c.parent];}return path;}
     function append(e,account,signed,suffix,name,special){
       const displayCategory=e.displayCategory!==undefined?e.displayCategory:e.category;
       const cat=categories[displayCategory],proj=projects[e.project];
       const p=data.period||{},inPeriod=(!p.first||e.date>=p.first)&&(!p.last||e.date<=p.last),credit=accounts[account]&&accounts[account].linkedGroup&&(e.sourceKind==='Cartão'||e.special==='invoice-payment'&&suffix==='in')?account:null,inInvoice=(!p.first||e.competence>=p.first.slice(0,7))&&(!p.last||e.competence<=p.last.slice(0,7));
-      result.push({inPeriod:inPeriod,billingAccount:credit,inInvoicePeriod:inInvoice,sharing:e.sharing||((e.shares||[]).length?'shared':'unshared'),key:e.id+':'+suffix,entryId:e.id,type:e.type,description:e.description,date:e.date,competence:e.competence,account:account,accountName:name,origin:e.origin,destination:e.destination,category:displayCategory||'',categoryName:cat?cat.name:'',categoryPath:categoryPath(displayCategory),project:e.project||'',projectName:proj?proj.name:'',mode:e.mode||'single',status:e.status,amountCents:e.amountCents,signedCents:signed,classification:e.classification||'',group:e.group||'',index:e.index||0,version:e.version||0,canEdit:e.canEdit===true,canCategorize:e.canCategorize===true,special:special||'',side:suffix,searchText:[e.description,name,cat&&cat.name,proj&&proj.name].filter(Boolean).join(' ')});
+      const instrument=e.sourceKind==='Cartão'&&accounts[e.origin]?.kind==='Cartão'?accounts[e.origin]:null,ledger=instrument&&accounts[instrument.ledgerAccount];
+      const card=instrument?.id||'',cardName=instrument?instrument.name+(ledger?' · '+(instrument.owner===ledger.owner?'Titular':'Adicional'):''):'';
+      const shared=(e.shares||[]).length>0,participantIds=new Set(shared?(e.shares||[]).map(p=>p.id):[]);
+      if(shared&&e.financeOwner)participantIds.add(e.financeOwner);
+      const settlement=settlementLinks.get('settlement:'+e.settlementId)||settlementLinks.get('entry:'+e.id);if(settlement)participantIds.add(settlement.other);
+      participantIds.delete(data.viewer);participantIds.delete(undefined);participantIds.delete(null);
+      result.push({card:card,cardName:cardName,participantIds:[...participantIds],inPeriod:inPeriod,billingAccount:credit,inInvoicePeriod:inInvoice,sharing:e.sharing||((e.shares||[]).length?'shared':'unshared'),key:e.id+':'+suffix,entryId:e.id,type:e.type,description:e.description,date:e.date,competence:e.competence,account:account,accountName:cardName||name,origin:e.origin,destination:e.destination,category:displayCategory||'',categoryName:cat?cat.name:'',categoryPath:categoryPath(displayCategory),project:e.project||'',projectName:proj?proj.name:'',mode:e.mode||'single',status:e.status,amountCents:e.amountCents,signedCents:signed,classification:e.classification||'',group:e.group||'',index:e.index||0,version:e.version||0,canEdit:e.canEdit===true,canCategorize:e.canCategorize===true,special:special||'',side:suffix,searchText:[e.description,cardName,name,cat&&cat.name,proj&&proj.name].filter(Boolean).join(' ')});
     }
     data.entries.forEach(function(e){
       if(!core.cents(e.amountCents)||!ContasNova_.date(e.date))throw new Error('Resposta financeira inválida.');
@@ -61,7 +68,7 @@ const LancamentosNovo_ = {
         if(accounts[e.origin]&&(!data.viewer||accounts[e.origin].owner===data.viewer))append(e,e.origin,core.negate(e.amountCents),'out',accounts[e.origin].name,e.special==='projection'?'projection':'');
         if(accounts[e.destination]&&(!data.viewer||accounts[e.destination].owner===data.viewer))append(e,e.destination,e.amountCents,'in',accounts[e.destination].name,e.special==='projection'?'projection':'');
       }else{
-        if(data.viewer&&e.financeOwner&&e.financeOwner!==data.viewer){if(data.invoiceContext&&e.sourceKind==='Cartão'&&!(e.shares||[]).some(function(p){return p.id===data.viewer;})){const instrument=accounts[e.origin];append(e,instrument&&instrument.ledgerAccount||e.origin,'0','card-view',instrument?instrument.name:'Cartão adicional','card-observation');}return;}
+        if(data.viewer&&e.financeOwner&&e.financeOwner!==data.viewer){if((data.invoiceContext||options?.includeCardObservations)&&e.sourceKind==='Cartão'&&accounts[e.origin]?.kind==='Cartão'&&!(e.shares||[]).some(function(p){return p.id===data.viewer;})){const instrument=accounts[e.origin];append(e,instrument&&instrument.ledgerAccount||e.origin,'0','card-view',instrument?instrument.name:'Cartão adicional','card-observation');}return;}
         const a=accounts[e.origin],logical=a&&accounts[a.ledgerAccount]||a,origin=logical?logical.id:'history:'+e.origin;if(data.viewer&&logical&&logical.owner!==data.viewer)return;let movement=e;if(e.opening)movement=Object.assign({},e,{type:e.amountCents.charAt(0)==='-'?'expense':'income',amountCents:e.amountCents.replace(/^-/, '')});append(movement,origin,e.type==='expense'?core.negate(e.amountCents):e.amountCents,'entry',logical?logical.name:'Origem histórica',e.special|| (e.opening?'opening':''));
       }
     });
@@ -112,7 +119,7 @@ const LancamentosNovo_ = {
 };
 function lancamentosNovoListar(token,filters){
   const user=obterSessaoObrigatoria(token);ContasNova_.requireSupabase();const period=LancamentosNovo_.period(filters),data=LancamentosNovo_.read(user,Object.assign({invoiceCalendar:true},period));
-  return {user:{id:user.id,name:user.nome||''},period:period,rows:LancamentosNovo_.rows(data),entries:data.entries,accounts:data.accounts,categories:data.categories,projects:data.projects,people:data.people,groups:data.groups,history:data.history,favorites:[],approvals:data.approvals,rateios:data.rateios,rateiosSummary:painelNovoResumoRateios_(user,period)};
+  return {user:{id:user.id,name:user.nome||''},period:period,rows:LancamentosNovo_.rows(data,{includeCardObservations:true}),entries:data.entries,accounts:data.accounts,categories:data.categories,projects:data.projects,people:data.people,groups:data.groups,history:data.history,favorites:[],approvals:data.approvals,rateios:data.rateios,rateiosSummary:painelNovoResumoRateios_(user,period)};
 }
 function lancamentosNovoConsultar(token,period,filters){
   const data=lancamentosNovoListar(token,period),core=LancamentosNovo_.core();return core.query(data.rows,filters);

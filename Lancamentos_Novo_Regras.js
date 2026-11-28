@@ -1,7 +1,7 @@
 /** Regras puras compartilhadas entre Apps Script e navegador via Function.toString(). */
 function lancamentosNovoRegras_() {
   'use strict';
-  const dimensions = ['type','account','category','mode','status','sharing'];
+  const dimensions = ['type','account','card','category','participant','mode','status','sharing'];
   function add(a,b) {
     a=String(a);b=String(b);let negative=a[0]==='-',same=negative===(b[0]==='-');
     let x=negative?a.slice(1):a,y=b[0]==='-'?b.slice(1):b,out='',carry=0;
@@ -16,14 +16,14 @@ function lancamentosNovoRegras_() {
   function money(value){if(!cents(String(value)))return '—';const negative=String(value)[0]==='-';let s=negative?String(value).slice(1):String(value);s=s.padStart(3,'0');return(negative?'− ':'')+'R$ '+s.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s.slice(-2);}
   function clean(input){const f={};for(const key of dimensions)f[key]=String(input&&input[key]||'');f.search=String(input&&input.search||'').trim().toLocaleLowerCase('pt-BR');return f;}
   function matches(row,f,except){
-    for(const key of dimensions)if(key!==except&&f[key]&&String(row[key]||'')!==f[key]&&!(key==='category'&&(row.categoryPath||[]).indexOf(f[key])>=0))return false;
+    for(const key of dimensions)if(key!==except&&f[key]&&String(row[key]||'')!==f[key]&&!(key==='category'&&(row.categoryPath||[]).indexOf(f[key])>=0)&&!(key==='participant'&&(row.participantIds||[]).indexOf(f[key])>=0))return false;
     if(f.search&&String(row.searchText||row.description||'').toLocaleLowerCase('pt-BR').indexOf(f.search)<0)return false;
     return true;
   }
-  function windowRows(rows,input){const account=input&&input.account;return rows.filter(function(r){return account&&r.billingAccount===account?r.inInvoicePeriod!==false:r.inPeriod!==false;});}
-  function facets(rows,input){const f=clean(input),result={};rows=windowRows(rows,f);for(const key of dimensions){const values={};for(const row of rows)if(matches(row,f,key)){const value=String(row[key]||'');if(value)values[value]=true;if(key==='category')for(const parent of row.categoryPath||[])if(parent)values[parent]=true;}result[key]=Object.keys(values);}return result;}
+  function windowRows(rows,input){const account=input&&input.account,card=input&&input.card;return rows.filter(function(r){return (card&&r.card||account&&r.billingAccount===account)?r.inInvoicePeriod!==false:r.inPeriod!==false;});}
+  function facets(rows,input){const f=clean(input),result={};rows=windowRows(rows,f);for(const key of dimensions){const values={};for(const row of rows)if(matches(row,f,key)){const value=String(row[key]||'');if(value)values[value]=true;if(key==='participant')for(const id of row.participantIds||[])values[id]=true;if(key==='category')for(const parent of row.categoryPath||[])if(parent)values[parent]=true;}result[key]=Object.keys(values);}return result;}
   function valid(rows,input){const f=clean(input);if(!dimensions.some(k=>f[k]))return true;return windowRows(rows,f).some(row=>matches(row,f));}
-  function normalize(rows,input,changed){const f=clean(input),cleared=[];if(!changed||changed==='search'||valid(rows,f))return {filters:f,cleared:cleared};
+  function normalize(rows,input,changed){const f=clean(input),cleared=[];if(changed==='sharing'&&f.sharing==='unshared'&&f.participant){f.participant='';cleared.push('participant');}if(changed==='participant'&&f.participant&&f.sharing==='unshared'){f.sharing='';cleared.push('sharing');}if(!changed||changed==='search'||valid(rows,f))return {filters:f,cleared:cleared};
     // Conta é sempre selecionável, inclusive sem movimentos. Recargas não apagam o recorte.
     const order=dimensions.filter(k=>k!=='account'&&k!==changed);
     for(const key of order){if(f[key]){f[key]='';cleared.push(key);if(valid(rows,f))break;}}

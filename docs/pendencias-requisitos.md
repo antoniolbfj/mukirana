@@ -4,12 +4,11 @@ Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 ## Correção mais recente
 
-Distribuição manual de rateios implementada e validada em 162 verificações. A
-interface preserva cada parte, informa valor faltante/excedente e só divide
-igualmente por ação explícita. Rascunhos e edição preservam valores. Publicada na v62 em produção e avaliação, com download independente da versão
-imutável e correspondência de 74 arquivos por bytes/SHA-256. Homologação de uso
-permanece pendente.
-Ver [entrega](rateios-distribuicao-manual-entrega.md).
+Filtros por Cartão / portador e Rateado com implementados e validados. Lançamentos
+passa a consultar compras autorizadas do adicional, sem outra saída financeira,
+e os filtros também atualizam o resultado global. Publicação em preparação;
+produção/avaliação ainda na v62. Ver
+[entrega](lancamentos-filtros-cartoes-rateios-entrega.md).
 
 ## Entrega vigente
 
@@ -170,7 +169,10 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** após a publicação, conferir também a distribuição manual
+1. **Homologar a rodada:** após a publicação, conferir também filtros por cartão
+   titular/adicional e participante, combinações, competência/histórico, visões
+   salvas e resultado global consistente nos três dispositivos/temas.
+   Conferir também a distribuição manual
    de rateios por valor/percentual, diferença faltante/excedente, alteração do total
    e participantes sem redistribuição, rascunhos e edição de partes desiguais.
    Validar também a correção de categorias/metas e os três temas,
