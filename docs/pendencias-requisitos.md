@@ -6,8 +6,8 @@ Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 Filtros por Cartão / portador e Rateado com implementados e validados. Lançamentos
 passa a consultar compras autorizadas do adicional, sem outra saída financeira,
-e os filtros também atualizam o resultado global. Publicação em preparação;
-produção/avaliação ainda na v62. Ver
+e os filtros também atualizam o resultado global. Publicada na v63 em produção
+e avaliação, com conferência independente dos 74 arquivos da versão imutável. Ver
 [entrega](lancamentos-filtros-cartoes-rateios-entrega.md).
 
 ## Entrega vigente
@@ -18,7 +18,8 @@ de Rateios/Acertos/Painel/Metas foi publicada na v41; a correção da categoriza
 pessoal foi publicada separadamente na v42. O refinamento visual seguinte acrescenta
 Claro/Escuro/Sépia e componentes comuns na v44, preservando as regras da correção.
 O Painel oficial refinado foi publicado na v45. Produção e avaliação vigentes:
-**versão 62**, com distribuição manual de rateios, indicação do valor faltante/
+**versão 63**, com filtros por cartão/portador e participante do rateio,
+distribuição manual de rateios, indicação do valor faltante/
 excedente e quitação vinculada com créditos menos débitos do
 rateio pessoal no Painel, lista e modal. Mês/histórico seguem Saldo anterior.
 A composição inclui as partes e cada acerto uma única vez. Preserva aceite protegido contra duplicidade,

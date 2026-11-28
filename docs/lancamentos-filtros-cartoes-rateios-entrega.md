@@ -1,7 +1,8 @@
 # Lançamentos: cartão por portador e participante do rateio
 
-Implementado e validado, candidato à v63. A publicação e a conferência da versão
-imutável são registradas separadamente. Não há migração nem gravação financeira.
+Implementado, validado e publicado na v63 em produção e avaliação. Os 74 arquivos
+da versão imutável foram baixados e conferidos por bytes/SHA-256 com o commit
+e6f739d. Ver o registro de publicação. Não houve migração nem gravação financeira.
 
 A base anterior reunia as compras na conta contábil da fatura e não oferecia
 filtros para instrumento/portador nem participante do rateio. Compras autorizadas

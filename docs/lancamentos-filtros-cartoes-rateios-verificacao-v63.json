@@ -1,7 +1,6 @@
 {
-  "status": "implemented and tested; publication pending",
-  "plannedVersion": 63,
-  "productionVersion": 62,
+  "status": "published and independently verified",
+  "productionVersion": 63,
   "runtimeChanged": [
     "Lancamentos_Contexto_Controller.js",
     "Lancamentos_Hub_Client.html",
@@ -137,5 +136,14 @@
     "scripts": 13,
     "result": "PASS"
   },
-  "homologation": "pending authenticated user test"
+  "homologation": "pending authenticated user test",
+  "version": 63,
+  "immutableAppsScriptVersion": {
+    "version": 63,
+    "files": 74,
+    "sourceCommit": "e6f739da53b13484e75acf51b4475efdcbcc03ea",
+    "bytesAndSha256": "PASS",
+    "missing": 0,
+    "extra": 0
+  }
 }

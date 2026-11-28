@@ -6,7 +6,13 @@ aprimorar sua experiência de uso a partir dessa versão.
 
 ## Rodada atual
 
-Produção e avaliação na **v62**: distribuição manual do rateio preserva cada parte
+Produção e avaliação na **v63**: Lançamentos filtra por **Cartão / portador** e
+**Rateado com**, incluindo compras autorizadas do adicional na lista geral e
+resultado global alinhado. As compras de consulta não criam outra saída financeira.
+Ver [entrega](docs/lancamentos-filtros-cartoes-rateios-entrega.md) e
+[publicação](docs/lancamentos-filtros-cartoes-rateios-publicacao.json).
+
+Base anterior **v62**: distribuição manual do rateio preserva cada parte
 e indica quanto falta/excede o total. A ação Igual é explícita; rascunhos e edição
 conservam os valores. Foram 162 verificações e conferência independente dos 74
 arquivos imutáveis. Ver [entrega](docs/rateios-distribuicao-manual-entrega.md) e
@@ -25,7 +31,7 @@ modal; o Painel inclui Saldo das contas e cards em uma ou duas colunas.
 O Painel segue cinco linhas e o saldo devedor do rateio respeita o fim do mês
 escolhido. **Ainda posso gastar** agora desconta os compromissos de rateio,
 sem repetir o desconto quando o pagamento é registrado. As subcategorias
-começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v62.
+começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v63.
 A disponibilidade respeita o mesmo escopo em todas as telas e inclui as previsões
 de recebimento dos rateios. Saldo anterior controla mês/histórico também nos
 cards de resultados. Os cards de Rateios mostram créditos menos débitos das partes e dos acertos

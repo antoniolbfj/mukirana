@@ -1,0 +1,194 @@
+{
+  "status": "published and independently verified",
+  "version": 63,
+  "sourceCommit": "e6f739da53b13484e75acf51b4475efdcbcc03ea",
+  "publishedAt": "2026-11-28T01:40:49.984032+00:00",
+  "scriptId": "1ySSYm83KZiFi_1nT-cgsPFtN8in5lvHQocl856b0XzLz303USM-c-2Fd",
+  "supabaseProject": "wcczkultokrypdfimbsh",
+  "databaseChanges": false,
+  "productionFinancialWrites": 0,
+  "runtimeFileCount": 74,
+  "changedRuntimeFromV62": [
+    "Lancamentos_Contexto_Controller.js",
+    "Lancamentos_Hub_Client.html",
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Controller.js",
+    "Lancamentos_Novo_Regras.js",
+    "Lancamentos_Novo_View.html",
+    "Rateios_Novo_Client.html",
+    "Saldo_Global_Client.html"
+  ],
+  "production": {
+    "deploymentId": "AKfycbwGr4qlPunBsone1CXhlbNhHHL_4TeqERmgFtAHrE7HbOPu6baECBQFEsyCRM18tJSz",
+    "version": 63
+  },
+  "evaluation": {
+    "deploymentId": "AKfycbwfdVNi6mnDWpkDUbYVAYvMj_MbfCWtbcyptd_5MlgreYnI20xp3L-CPWsz1cB6DXzS",
+    "version": 63
+  },
+  "httpChecks": [
+    {
+      "deployment": "production",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    },
+    {
+      "deployment": "evaluation",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    }
+  ],
+  "checks": {
+    "status": "published and independently verified",
+    "productionVersion": 63,
+    "runtimeChanged": [
+      "Lancamentos_Contexto_Controller.js",
+      "Lancamentos_Hub_Client.html",
+      "Lancamentos_Novo_Client.html",
+      "Lancamentos_Novo_Controller.js",
+      "Lancamentos_Novo_Regras.js",
+      "Lancamentos_Novo_View.html",
+      "Rateios_Novo_Client.html",
+      "Saldo_Global_Client.html"
+    ],
+    "databaseChanges": false,
+    "financialWrites": 0,
+    "baseline": {
+      "version": 62,
+      "additionalPurchaseHidden": true,
+      "noCardDimension": true,
+      "noParticipantDimension": true,
+      "result": "BUG REPRODUCED"
+    },
+    "filterRules": {
+      "checks": 41,
+      "result": "PASS"
+    },
+    "browser": [
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "checks": 17,
+        "actors": [
+          "titular",
+          "additional"
+        ],
+        "result": "PASS"
+      }
+    ],
+    "browserChecks": 153,
+    "availabilityRegression": {
+      "checks": 19,
+      "result": "PASS"
+    },
+    "previousTotalsRegression": {
+      "checks": 21,
+      "result": "PASS"
+    },
+    "manualDistributionRegression": {
+      "device": "phone",
+      "theme": "escuro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    "renderedBundleSyntax": {
+      "bundles": 7,
+      "scripts": 13,
+      "result": "PASS"
+    },
+    "homologation": "pending authenticated user test",
+    "version": 63,
+    "immutableAppsScriptVersion": {
+      "version": 63,
+      "files": 74,
+      "sourceCommit": "e6f739da53b13484e75acf51b4475efdcbcc03ea",
+      "bytesAndSha256": "PASS",
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "homologation": "pending authenticated user test",
+  "verification": "Remote HEAD matched the 74 v62 source hashes before push. Independent immutable v63 clone matches source commit by bytes/SHA-256, with no missing/extra files. Both deployment IDs confirmed @63. HTTP requires Google login; authenticated functional test not claimed."
+}
