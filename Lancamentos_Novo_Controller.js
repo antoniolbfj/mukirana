@@ -5,7 +5,7 @@ const LancamentosNovo_ = {
   date: function(v){return ContasNova_.date(v);},
   rpc: function(name,args){
     try{return supabaseRpc_(name,args);}catch(e){
-      const messages={conflict:'Os dados foram alterados. Atualize a lista e revise antes de tentar novamente.',forbidden:'Você não tem permissão para essa operação.',invalid_request:'Confira os campos do lançamento.',invalid_category:'Escolha uma categoria acessível.',invalid_period:'Confira os meses selecionados.',invalid_shares:'As partes devem ser positivas e somar exatamente o total.',invalid_reason:'Informe o motivo da rejeição.',protected_opening:'Ajuste o saldo inicial no cadastro da conta.',duplicate_name:'Já existe um cadastro com este nome neste nível.',invoice_account:'Use uma conta de Consumo como origem do pagamento.',invoice_limit:'O pagamento ultrapassa o saldo em aberto da fatura. Revise o valor ou o mês selecionado.',settled:'Este lançamento já participa de um acerto. Regularize o acerto antes de alterá-lo.'};
+      const messages={conflict:'Os dados foram alterados. Atualize a lista e revise antes de tentar novamente.',forbidden:'Você não tem permissão para essa operação.',invalid_request:'Confira os campos do lançamento.',invalid_category:'Escolha uma categoria acessível.',invalid_period:'Confira os meses selecionados.',invalid_shares:'As partes não podem ser negativas e devem somar exatamente o total.',invalid_reason:'Informe o motivo da rejeição.',protected_opening:'Ajuste o saldo inicial no cadastro da conta.',duplicate_name:'Já existe um cadastro com este nome neste nível.',invoice_account:'Use uma conta de Consumo como origem do pagamento.',invoice_limit:'O pagamento ultrapassa o saldo em aberto da fatura. Revise o valor ou o mês selecionado.',settled:'Este lançamento já participa de um acerto. Regularize o acerto antes de alterá-lo.'};
       messages.linked_settlement='Este rateio está vinculado a um acerto histórico e está protegido.';
       const match=String(e&&e.message||e).match(/(?:RT|LN|CN):([a-z_]+)/);throw new Error(match&&messages[match[1]]||'Não foi possível concluir a operação. Tente novamente.');
     }
@@ -68,7 +68,7 @@ const LancamentosNovo_ = {
         if(accounts[e.origin]&&(!data.viewer||accounts[e.origin].owner===data.viewer))append(e,e.origin,core.negate(e.amountCents),'out',accounts[e.origin].name,e.special==='projection'?'projection':'');
         if(accounts[e.destination]&&(!data.viewer||accounts[e.destination].owner===data.viewer))append(e,e.destination,e.amountCents,'in',accounts[e.destination].name,e.special==='projection'?'projection':'');
       }else{
-        if(data.viewer&&e.financeOwner&&e.financeOwner!==data.viewer){if((data.invoiceContext||options?.includeCardObservations)&&e.sourceKind==='Cartão'&&accounts[e.origin]?.kind==='Cartão'&&!(e.shares||[]).some(function(p){return p.id===data.viewer;})){const instrument=accounts[e.origin];append(e,instrument&&instrument.ledgerAccount||e.origin,'0','card-view',instrument?instrument.name:'Cartão adicional','card-observation');}return;}
+        if(data.viewer&&e.financeOwner&&e.financeOwner!==data.viewer){if((data.invoiceContext||options?.includeCardObservations)&&e.sourceKind==='Cartão'&&accounts[e.origin]?.kind==='Cartão'&&!(e.shares||[]).some(function(p){return p.id===data.viewer&&core.compare(p.cents,'0')>0;})){const instrument=accounts[e.origin];append(e,instrument&&instrument.ledgerAccount||e.origin,'0','card-view',instrument?instrument.name:'Cartão adicional','card-observation');}return;}
         const a=accounts[e.origin],logical=a&&accounts[a.ledgerAccount]||a,origin=logical?logical.id:'history:'+e.origin;if(data.viewer&&logical&&logical.owner!==data.viewer)return;let movement=e;if(e.opening)movement=Object.assign({},e,{type:e.amountCents.charAt(0)==='-'?'expense':'income',amountCents:e.amountCents.replace(/^-/, '')});append(movement,origin,e.type==='expense'?core.negate(e.amountCents):e.amountCents,'entry',logical?logical.name:'Origem histórica',e.special|| (e.opening?'opening':''));
       }
     });
@@ -107,13 +107,14 @@ const LancamentosNovo_ = {
     }
     return dates;
   },
-  portions: function(total,remaining,futureRows){
-    const sum=remaining.reduce(function(n,p){return n+Number(p.cents);},0);
-    const row=remaining.map(function(p){return{id:p.id,cents:Math.max(1,Math.min(Number(p.cents)-futureRows,Math.floor(total*Number(p.cents)/sum)))};});
-    let difference=total-row.reduce(function(n,p){return n+p.cents;},0);
-    row.forEach(function(p){const cap=Number(remaining.find(function(x){return x.id===p.id;}).cents)-futureRows;const change=difference>0?Math.min(difference,cap-p.cents):-Math.min(-difference,p.cents-1);p.cents+=change;difference-=change;});
-    if(difference||row.some(function(p){return p.cents<1;}))throw new Error('Cada pessoa precisa ter ao menos R$ 0,01 em cada parcela.');
-    return row.map(function(p){return{id:p.id,cents:String(p.cents)};});
+  portions: function(total,remaining){
+    const amount=BigInt(total),sum=remaining.reduce((n,p)=>n+BigInt(p.cents),0n);
+    if(amount<=0n||amount>sum)throw new Error('Confira as partes do parcelamento.');
+    const row=remaining.map(p=>({id:p.id,cents:amount*BigInt(p.cents)/sum}));
+    const order=remaining.map((p,i)=>({i,remainder:amount*BigInt(p.cents)%sum})).sort((a,b)=>a.remainder===b.remainder?a.i-b.i:a.remainder>b.remainder?-1:1);
+    const missing=Number(amount-row.reduce((n,p)=>n+p.cents,0n));for(let i=0;i<missing;i++)row[order[i].i].cents++;
+    if(row.some((p,i)=>p.cents<0n||p.cents>BigInt(remaining[i].cents)))throw new Error('Confira as partes do parcelamento.');
+    return row.map(p=>({id:p.id,cents:String(p.cents)}));
   },
   childId: function(id,index){if(index===0)return id;const hex=id.replace(/-/g,'').slice(0,24)+((parseInt(id.replace(/-/g,'').slice(24),16)+index)>>>0).toString(16).padStart(8,'0');return hex.slice(0,8)+'-'+hex.slice(8,12)+'-'+hex.slice(12,16)+'-'+hex.slice(16,20)+'-'+hex.slice(20);}
 };
@@ -149,7 +150,7 @@ function lancamentosNovoSalvar(token,request){
   }
 
   let selected=original?[original]:[],schedule=helper.schedule(r),shares=r.shares||[],remaining=shares.map(function(p){return{id:p.id,cents:p.cents};});
-  if(shares.length){if(shares.length<2||shares.some(function(p){return!helper.uuid(p.id)||!core.cents(p.cents)||Number(p.cents)<1;})||!shares.some(function(p){return p.id===user.id;})||shares.reduce(function(n,p){return core.add(n,p.cents);},'0')!==r.amountCents)throw new Error('Confira as participações: a soma deve fechar o total.');}
+  if(shares.length){if(shares.length<2||shares.some(function(p){return!helper.uuid(p.id)||!core.cents(p.cents)||core.compare(p.cents,'0')<0;})||!shares.some(function(p){return p.id===user.id;})||shares.reduce(function(n,p){return core.add(n,p.cents);},'0')!==r.amountCents)throw new Error('Confira as participações: a soma deve fechar o total.');}
   if(original&&r.scope&&r.scope!=='one'){
     if(!original.group||['next','all'].indexOf(r.scope)<0)throw new Error('Alcance inválido.');
     selected=data.entries.filter(function(e){return e.group===original.group&&(r.scope==='all'||(e.index||e.date)>=(original.index||original.date));});
@@ -160,7 +161,7 @@ function lancamentosNovoSalvar(token,request){
   rows.forEach(function(e,i){
     const editing=!!original,date=editing?(e.id===original.id?r.date:(r.date===original.date?e.date:new Date(new Date(e.date+'T12:00:00Z').getTime()+new Date(r.date+'T12:00:00Z').getTime()-new Date(original.date+'T12:00:00Z').getTime()).toISOString().slice(0,10))):e.date;
     let portions=shares;
-    if(!editing&&r.mode==='installment'&&shares.length){if(shares.some(function(p){return Number(p.cents)<schedule.length;}))throw new Error('Cada pessoa precisa ter R$ 0,01 em cada parcela.');portions=helper.portions(Number(e.amountCents),remaining,schedule.length-i-1);remaining=remaining.map(function(p){return{id:p.id,cents:String(Number(p.cents)-Number(portions.find(function(x){return x.id===p.id;}).cents))};});}
+    if(!editing&&r.mode==='installment'&&shares.length){portions=helper.portions(Number(e.amountCents),remaining);remaining=remaining.map(function(p){return{id:p.id,cents:String(Number(p.cents)-Number(portions.find(function(x){return x.id===p.id;}).cents))};});}
     changes.rows.push({id:editing?e.id:helper.childId(r.id,i),version:editing?e.version:0,description:r.description.trim(),type:r.type,amountCents:editing?r.amountCents:e.amountCents,date:date,sourceKind:source.kind,origin:r.origin,destination:r.type==='transfer'?r.destination:null,category:r.type==='transfer'?null:r.category,project:editing?e.project||null:null,classification:r.classification,status:editing?(e.id===original.id?r.status:e.status):i===0?r.status:'pending',index:i+1,shares:portions});
   });
   if(r.invoiceGroup&&(!helper.uuid(r.invoiceGroup)||r.version!==0||r.mode!=='single'||source.kind!=='Cartão'||source.group!==r.invoiceGroup))throw new Error('Escolha um cartão desta fatura. Use um lançamento único neste contexto.');

@@ -4,11 +4,10 @@ Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 ## Correção mais recente
 
-Filtros por Cartão / portador e Rateado com implementados e validados. Lançamentos
-passa a consultar compras autorizadas do adicional, sem outra saída financeira,
-e os filtros também atualizam o resultado global. Publicada na v63 em produção
-e avaliação, com conferência independente dos 74 arquivos da versão imutável. Ver
-[entrega](lancamentos-filtros-cartoes-rateios-entrega.md).
+Rateios 0%/100% e 100%/0% implementados e validados, incluindo tela, gravação,
+aprovação, parcelamentos e recorrências. Migração aplicada com dados financeiros
+existentes e permissões preservados. Aplicação em preparação para publicação;
+produção/avaliação ainda na v63. Ver [entrega](rateios-zero-entrega.md).
 
 ## Entrega vigente
 
@@ -170,7 +169,9 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** após a publicação, conferir também filtros por cartão
+1. **Homologar a rodada:** após a publicação, conferir também 0%/100% e 100%/0%,
+   parte zero em edição/rascunho, aprovação sem custo, parcelas/recorrências e
+   quitação parcial/total sem duplicidade. Conferir também filtros por cartão
    titular/adicional e participante, combinações, competência/histórico, visões
    salvas e resultado global consistente nos três dispositivos/temas.
    Conferir também a distribuição manual

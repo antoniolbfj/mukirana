@@ -68,11 +68,12 @@ function preview(){if(!$('schedule-preview'))return;const list=datesPreview();$(
 function equalShares(total,ids){const amount=Number(total),base=Math.floor(amount/ids.length);return ids.map(id=>({id,cents:String(base+(id===data.user.id?amount%ids.length:0))}));}
 // Partes manuais são independentes. Só a ação Igual distribui o total.
 function sharingInputs(){
- if(!draft.shares.some(p=>p.id===data.user.id))draft.shares.unshift({id:data.user.id,cents:'0'});
+ const addedSelf=!draft.shares.some(p=>p.id===data.user.id);if(addedSelf)draft.shares.unshift({id:data.user.id,cents:'0'});
  if(draft.shareMode!=='percent')draft.shareMode='amount';
  if(!draft.shareInputs||draft.shareInputMode!==draft.shareMode){
-  const total=Number(parseMoney(draft.amount)||0);
-  draft.shareInputs=Object.fromEntries(draft.shares.map(p=>[p.id,p.cents==='0'?'':draft.shareMode==='percent'?(total?(Number(p.cents)/total*100).toFixed(2).replace('.',','):''):decimal(p.cents)]));
+  const total=Number(parseMoney(draft.amount)||0),previous=draft.shareInputs;
+  draft.shareInputs=Object.fromEntries(draft.shares.map(p=>[p.id,previous?.[p.id]?.trim()===''?'':draft.shareMode==='percent'?(total?(Number(p.cents)/total*100).toFixed(2).replace('.',','):'0,00'):decimal(p.cents)]));
+  if(addedSelf)draft.shareInputs[data.user.id]='';
   draft.shareInputMode=draft.shareMode;
  }
 }
@@ -82,22 +83,23 @@ function updateSharing(){
  const parts=draft.shares.map(p=>{const raw=draft.shareInputs[p.id]??'',parsed=parseMoney(raw),invalid=raw.trim()!==''&&(parsed===null||percent&&C.compare(parsed,'10000')>0);return {id:p.id,raw,parsed,invalid,value:parsed!==null&&!invalid?parsed:'0'};});
  const percentage=parts.reduce((n,p)=>C.add(n,p.value),'0');
  let values=parts.map(p=>({id:p.id,cents:percent?String(BigInt(total)*BigInt(p.value)/10000n):p.value}));
- const positive=parts.every(p=>!p.invalid&&C.compare(p.value,'0')>0);
+ const complete=parts.every(p=>p.raw.trim()!==''&&!p.invalid&&p.parsed!==null);
  // Percentuais completos: acertar somente os centavos indivisíveis, sem mudar o percentual digitado.
- if(percent&&positive&&percentage==='10000'){
+ if(percent&&complete&&percentage==='10000'){
   const residues=parts.map((p,i)=>({i,remainder:BigInt(total)*BigInt(p.value)%10000n})).sort((a,b)=>a.remainder===b.remainder?a.i-b.i:a.remainder>b.remainder?-1:1);
   const allocated=values.reduce((n,p)=>C.add(n,p.cents),'0'),missing=Number(C.add(total,C.negate(allocated)));
   for(let i=0;i<missing;i++)values[residues[i].i].cents=C.add(values[residues[i].i].cents,'1');
  }
  draft.shares=values;
- const sum=values.reduce((n,p)=>C.add(n,p.cents),'0'),remaining=C.add(total,C.negate(sum)),valid=positive&&values.every(p=>C.compare(p.cents,'0')>0),ready=values.length>=2&&valid&&remaining==='0'&&(!percent||percentage==='10000');
+ const sum=values.reduce((n,p)=>C.add(n,p.cents),'0'),remaining=C.add(total,C.negate(sum)),valid=complete&&values.every(p=>C.compare(p.cents,'0')>=0),ready=C.compare(total,'0')>0&&values.length>=2&&valid&&remaining==='0'&&(!percent||percentage==='10000');
  let message;
  if(parts.some(p=>p.invalid))message=percent?'Informe percentuais válidos entre 0 e 100%.':'Informe valores válidos para as partes.';
  else if(percent&&percentage!=='10000'){const difference=C.add('10000',C.negate(percentage));message=C.compare(difference,'0')>0?'Faltam '+decimal(difference)+'% ('+money(remaining)+') para distribuir.':'Os percentuais excedem 100% em '+decimal(C.negate(difference))+'% ('+money(C.negate(remaining))+').';}
  else if(C.compare(remaining,'0')>0)message='Faltam '+money(remaining)+' para distribuir.';
  else if(C.compare(remaining,'0')<0)message='A distribuição excede o total em '+money(C.negate(remaining))+'.';
+ else if(C.compare(total,'0')<=0)message='Informe um valor total maior que zero.';
  else if(values.length<2)message='Inclua pelo menos outra pessoa para ratear.';
- else if(!valid)message='Informe uma parte positiva para cada participante selecionado.';
+ else if(!valid)message='Informe a parte de cada participante selecionado; ela pode ser zero.';
  else message='Total distribuído. Pronto para salvar.';
  if($('share-summary'))$('share-summary').textContent='Total distribuído: '+money(sum)+' de '+money(total)+(percent?' · '+decimal(percentage)+'%':'');
  if($('share-status')){$('share-status').textContent=message;$('share-status').className=ready?'help positive':'help '+(parts.some(p=>p.invalid)||C.compare(remaining,'0')<0||percent&&C.compare(percentage,'10000')>0?'negative':'');}
@@ -107,7 +109,7 @@ function updateSharing(){
 }
 function renderSharing(){
  if(!$('sharing'))return;$('sharing').hidden=!draft.sharing;if(!draft.sharing)return;sharingInputs();
- writing++;try{$('sharing').innerHTML=`<div class="option-box"><p class="help">Defina cada parte. Os outros valores não serão alterados. Alterações solicitam nova aprovação.</p><div class="segmented">${[['equal','Igual'],['amount','Valores'],['percent','Percentuais']].map(([v,n])=>`<button type="button" data-share-mode="${v}" aria-pressed="${draft.shareMode===v}">${n}</button>`).join('')}</div>${data.people.map(p=>{const part=draft.shares.find(x=>x.id===p.id);return `<div class="share-person"><input class="check" type="checkbox" data-person="${p.id}" ${part?'checked':''} ${p.id===data.user.id?'disabled':''} aria-label="Incluir ${esc(p.name)}"><div class="grow"><strong>${esc(p.name)}</strong>${part&&draft.shareMode==='percent'?`<small class="help" data-share-cash="${p.id}"></small>`:''}</div>${part?`<input class="input" inputmode="decimal" data-share-value="${p.id}" aria-label="Parte de ${esc(p.name)}" aria-describedby="share-status" placeholder="0,00" value="${esc(draft.shareInputs[p.id]??'')}">${draft.shareMode==='percent'?'%':''}`:''}</div>`;}).join('')}<div role="status" aria-live="polite" aria-atomic="true"><p class="share-total" id="share-summary"></p><p id="share-status" class="help"></p></div></div>`;}finally{writing--;}
+ writing++;try{$('sharing').innerHTML=`<div class="option-box"><p class="help">Defina cada parte, que pode ser zero. Os outros valores não serão alterados. Alterações solicitam nova aprovação.</p><div class="segmented">${[['equal','Igual'],['amount','Valores'],['percent','Percentuais']].map(([v,n])=>`<button type="button" data-share-mode="${v}" aria-pressed="${draft.shareMode===v}">${n}</button>`).join('')}</div>${data.people.map(p=>{const part=draft.shares.find(x=>x.id===p.id);return `<div class="share-person"><input class="check" type="checkbox" data-person="${p.id}" ${part?'checked':''} ${p.id===data.user.id?'disabled':''} aria-label="Incluir ${esc(p.name)}"><div class="grow"><strong>${esc(p.name)}</strong>${part&&draft.shareMode==='percent'?`<small class="help" data-share-cash="${p.id}"></small>`:''}</div>${part?`<input class="input" inputmode="decimal" data-share-value="${p.id}" aria-label="Parte de ${esc(p.name)}" aria-describedby="share-status" placeholder="0,00" value="${esc(draft.shareInputs[p.id]??'')}">${draft.shareMode==='percent'?'%':''}`:''}</div>`;}).join('')}<div role="status" aria-live="polite" aria-atomic="true"><p class="share-total" id="share-summary"></p><p id="share-status" class="help"></p></div></div>`;}finally{writing--;}
  updateSharing();
 }
 function history(){if(draft.version)return;const text=$('entry-description').value.toLowerCase().trim(),seen=new Set();const matches=(data.history||data.entries).filter(e=>e.author===data.user.id&&e.type===draft.type&&!e.special&&!e.opening&&e.description.toLowerCase().includes(text)).filter(e=>{if(seen.has(e.description))return false;seen.add(e.description);return true;}).slice(0,4);$('suggestions').hidden=!text||!matches.length;$('suggestions').innerHTML=matches.map(e=>`<button type="button" data-history="${e.id}">${esc(e.description)}<small>${esc(category(e.category)?.name||'')} · ${esc(account(e.origin)?.name||'')}</small></button>`).join('');}
@@ -140,7 +142,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='entry-form'){e.preventD
 document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const a=b.dataset.action;
 if(b.dataset.close){if(b.dataset.close==='panel')closePanel();if(b.dataset.close==='dialog'&&!exitMode)closeDialog();if(b.dataset.close==='actions')closeActions();return;}
 if(b.dataset.tab==='shared'){RT.open();return;}if(b.dataset.tab){tab=b.dataset.tab;const base=data.rows.filter(r=>tab!=='pending'||r.status==='pending').filter(r=>tab!=='shared'||r.sharing==='shared');filters=C.normalize(base,filters).filters;render();}
-if(b.dataset.clear)setFilter(b.dataset.clear,'');if(b.dataset.type){syncDraft();draft.type=b.dataset.type;if(draft.type==='transfer'){draft.mode='single';draft.sharing=false;draft.shares=[];if(account(draft.origin)?.kind==='Cartão')draft.origin='';}openEditor();}if(b.dataset.mode){syncDraft();draft.mode=b.dataset.mode;if(draft.mode!=='recurring')delete draft.renewFrom;openEditor();}if(b.dataset.classification){draft.classification=b.dataset.classification;document.querySelectorAll('[data-classification]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}if(b.dataset.shareMode){syncDraft();if(b.dataset.shareMode==='equal'){sharingInputs();draft.shares=equalShares(parseMoney(draft.amount)||'0',draft.shares.map(p=>p.id));draft.shareMode='amount';delete draft.shareInputs;}else if(draft.shareMode!==b.dataset.shareMode){draft.shareMode=b.dataset.shareMode;delete draft.shareInputs;}renderSharing();}
+if(b.dataset.clear)setFilter(b.dataset.clear,'');if(b.dataset.type){syncDraft();draft.type=b.dataset.type;if(draft.type==='transfer'){draft.mode='single';draft.sharing=false;draft.shares=[];if(account(draft.origin)?.kind==='Cartão')draft.origin='';}openEditor();}if(b.dataset.mode){syncDraft();draft.mode=b.dataset.mode;if(draft.mode!=='recurring')delete draft.renewFrom;openEditor();}if(b.dataset.classification){draft.classification=b.dataset.classification;document.querySelectorAll('[data-classification]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));}if(b.dataset.shareMode){syncDraft();if(b.dataset.shareMode==='equal'){sharingInputs();draft.shares=equalShares(parseMoney(draft.amount)||'0',draft.shares.map(p=>p.id));draft.shareMode='amount';delete draft.shareInputs;}else if(draft.shareMode!==b.dataset.shareMode){draft.shareMode=b.dataset.shareMode;draft.shareInputMode='';}renderSharing();}
 if(b.dataset.renew)action(null,async()=>{const group=data.groups.find(g=>g.id===b.dataset.renew),pack=await call('detail',group.lastId),last=pack.entry;const frequency=group.config.frequency||'monthly',steps={monthly:1,bimonthly:2,quarterly:3,semiannual:6,annual:12},d=new Date(last.date+'T12:00:00Z');if(steps[frequency]){const anchor=Number(group.config.start.slice(8,10));d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()+steps[frequency]);const end=new Date(d);end.setUTCMonth(end.getUTCMonth()+1);end.setUTCDate(0);d.setUTCDate(Math.min(anchor,end.getUTCDate()));}else d.setUTCDate(d.getUTCDate()+(frequency==='weekly'?7:15));draft={...newDraft(),description:last.description,type:last.type,amount:decimal(last.amountCents),origin:last.origin,category:last.category,classification:last.classification||'variable',project:last.project||'',mode:'recurring',frequency,duration:group.config.duration||3,date:d.toISOString().slice(0,10),status:'pending',sharing:last.shares.length>0,shares:last.shares.map(p=>({id:p.id,cents:p.cents})),renewFrom:group.id};fromSaved=false;openEditor();});
 if(b.dataset.history)useModel((data.history||data.entries).find(e=>e.id===b.dataset.history));
 if(b.dataset.detail){closeActions();action(null,()=>openDetail(b.dataset.detail));}if(b.dataset.more)more(b.dataset.more);if(b.dataset.edit){closeActions();action(null,()=>edit(b.dataset.edit));}if(b.dataset.delete){closeActions();action(null,()=>remove(b.dataset.delete));}if(b.dataset.toggleStatus){closeActions();action(null,()=>toggleStatus(b.dataset.toggleStatus));}if(b.dataset.duplicate){const model=data.entries.find(e=>e.id===b.dataset.duplicate);draft=newDraft();openEditor();useModel(model);}

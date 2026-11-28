@@ -1,0 +1,100 @@
+{
+  "status": "implemented and tested; application publication pending",
+  "plannedVersion": 64,
+  "productionVersion": 63,
+  "runtimeChanged": [
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Controller.js"
+  ],
+  "migration": "20261128020254_rateios_v18_zero_participation",
+  "migrationApplied": true,
+  "existingFinancialWrites": 0,
+  "financialPreservation": "full-row hashes asserted inside migration transaction",
+  "remoteFunctionVerification": {
+    "functions": 2,
+    "exactTargetedChanges": true,
+    "invokerAndServicePermissionsPreserved": true,
+    "sameAdvisorBaseline": true
+  },
+  "baseline": {
+    "version": 63,
+    "zeroShareRejected": true,
+    "failedWriteRolledBack": true,
+    "result": "BUG REPRODUCED"
+  },
+  "backend": {
+    "checks": 66,
+    "result": "PASS"
+  },
+  "browser": [
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "checks": 16,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "checks": 16,
+      "result": "PASS"
+    }
+  ],
+  "browserChecks": 144,
+  "regressions": {
+    "rateios": 63,
+    "filters": 41,
+    "availability": 19,
+    "totals": 21,
+    "manualDistribution": 18,
+    "result": "PASS"
+  },
+  "renderedBundleSyntax": {
+    "bundles": 7,
+    "scripts": 13,
+    "result": "PASS"
+  },
+  "homologation": "pending authenticated user test"
+}
