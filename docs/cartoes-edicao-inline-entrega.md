@@ -1,7 +1,9 @@
 # Cartões próprios, data e edição na célula
 
-Implementado e validado; publicação da aplicação em preparação. Produção/avaliação
-permanecem na v65 até promover a candidata conferida. Migração
+Implementado, validado e publicado em produção/avaliação na **v66**. Os 74 fontes
+são idênticos por bytes/SHA-256 ao commit `eb37175`, conferidos por clone
+independente da versão imutável. Ver [publicação](cartoes-edicao-inline-publicacao.json)
+e [verificação](cartoes-edicao-inline-verificacao-v66.json). Migração
 `20261129003757_cartoes_v19_own_scope_month` aplicada à base vigente, sem alterar
 os registros existentes e preservando ACL, SECURITY INVOKER e search_path.
 
@@ -48,6 +50,10 @@ próprios para tabela e smartphone, nos três temas.
 
 ## Verificação
 
+Validação: 48 verificações de integração, 162 de edição na célula/data e 90 de
+Cartões nos nove pares dispositivo/tema; regressões de Rateios (63), filtros (41),
+disponibilidade (19), totais (21), centavos de parcelas (207) e parte zero no
+smartphone escuro (16), além do gateway de Cartões e oito bundles de sintaxe.
 Testes locais usam PostgreSQL e DTOs fictícios. O teste de integração confere
 compras próprias criadas por outra pessoa, compras/recorrências alheias criadas
 pelo adicional, grupo privado, histórico, previsão, centavos e permissões. A

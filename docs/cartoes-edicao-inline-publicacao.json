@@ -1,0 +1,285 @@
+{
+  "status": "published and independently verified",
+  "version": 66,
+  "sourceCommit": "eb37175de7fc44ebd34b9d2bb93a7ec6b81f5764",
+  "publishedAt": "2026-11-29T00:43:16.842743+00:00",
+  "scriptId": "1ySSYm83KZiFi_1nT-cgsPFtN8in5lvHQocl856b0XzLz303USM-c-2Fd",
+  "supabaseProject": "wcczkultokrypdfimbsh",
+  "databaseChanges": true,
+  "migration": "20261129003757_cartoes_v19_own_scope_month",
+  "productionFinancialWrites": 0,
+  "runtimeFileCount": 74,
+  "changedRuntimeFromV65": [
+    "Cartoes_Novo_Client.html",
+    "Cartoes_Novo_Controller.js",
+    "Lancamentos_Hub_Client.html",
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Regras.js",
+    "Rateios_Novo_Client.html"
+  ],
+  "production": {
+    "deploymentId": "AKfycbwGr4qlPunBsone1CXhlbNhHHL_4TeqERmgFtAHrE7HbOPu6baECBQFEsyCRM18tJSz",
+    "version": 66
+  },
+  "evaluation": {
+    "deploymentId": "AKfycbwfdVNi6mnDWpkDUbYVAYvMj_MbfCWtbcyptd_5MlgreYnI20xp3L-CPWsz1cB6DXzS",
+    "version": 66
+  },
+  "httpChecks": [
+    {
+      "deployment": "production",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    },
+    {
+      "deployment": "evaluation",
+      "http": 200,
+      "googleLoginRequired": true,
+      "authenticatedFunctionalTest": false
+    }
+  ],
+  "checks": {
+    "status": "published and independently verified",
+    "productionVersion": 66,
+    "runtimeChanged": [
+      "Cartoes_Novo_Client.html",
+      "Cartoes_Novo_Controller.js",
+      "Lancamentos_Hub_Client.html",
+      "Lancamentos_Novo_Client.html",
+      "Lancamentos_Novo_Regras.js",
+      "Rateios_Novo_Client.html"
+    ],
+    "migration": "20261129003757_cartoes_v19_own_scope_month",
+    "migrationApplied": true,
+    "productionFinancialWrites": 0,
+    "financialPreservation": "full-row hashes of eight existing financial/configuration tables asserted within migration transaction",
+    "remoteFunctionVerification": {
+      "functions": 6,
+      "exactTargetedChanges": true,
+      "invokerAndServicePermissionsPreserved": true,
+      "sameSecurityAdvisors": true
+    },
+    "backend": {
+      "checks": 48,
+      "result": "PASS"
+    },
+    "cardBrowser": [
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "role": "owner",
+        "checks": 4,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "role": "additional",
+        "checks": 6,
+        "result": "PASS"
+      }
+    ],
+    "regressions": {
+      "rateios": 63,
+      "filters": 41,
+      "availability": 19,
+      "totals": 21,
+      "installmentArithmetic": 207,
+      "zeroParticipationPhoneDark": 16,
+      "cartoesGateway": "PASS"
+    },
+    "renderedBundleSyntax": {
+      "bundles": 8,
+      "scripts": 14,
+      "result": "PASS"
+    },
+    "homologation": "pending authenticated user test",
+    "inlineBrowser": [
+      {
+        "device": "desktop",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "desktop",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "tablet",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "claro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "escuro",
+        "checks": 18,
+        "result": "PASS"
+      },
+      {
+        "device": "phone",
+        "theme": "sepia",
+        "checks": 18,
+        "result": "PASS"
+      }
+    ],
+    "inlineBrowserChecks": 162,
+    "cardBrowserChecks": 90,
+    "remoteProductionCase": {
+      "monthlyEqualsOwnCards": true,
+      "historyExposesSelectedMonthSeparately": true,
+      "detailOnlyOwnCards": true
+    },
+    "version": 66,
+    "immutableAppsScriptVersion": {
+      "version": 66,
+      "files": 74,
+      "sourceCommit": "eb37175de7fc44ebd34b9d2bb93a7ec6b81f5764",
+      "bytesAndSha256": "PASS",
+      "missing": 0,
+      "extra": 0
+    }
+  },
+  "homologation": "pending authenticated user test",
+  "verification": "Remote HEAD matched v65 source hashes before upload. Push succeeded before immutable v66 creation. Independent clone matches all 74 runtime files by bytes/SHA-256 against source commit. Evaluation and production deployment IDs confirmed @66. Targeted changes in six database functions read back and compared exactly; financial/configuration row hashes and ACL/Invoker preserved in migration transaction. Security advisor baseline unchanged. HTTP requires Google login; authenticated functional test not claimed."
+}

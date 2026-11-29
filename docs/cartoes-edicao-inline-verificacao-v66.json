@@ -1,7 +1,6 @@
 {
-  "status": "implemented and tested; application publication pending",
-  "plannedVersion": 66,
-  "productionVersion": 65,
+  "status": "published and independently verified",
+  "productionVersion": 66,
   "runtimeChanged": [
     "Cartoes_Novo_Client.html",
     "Cartoes_Novo_Controller.js",
@@ -229,5 +228,14 @@
     "monthlyEqualsOwnCards": true,
     "historyExposesSelectedMonthSeparately": true,
     "detailOnlyOwnCards": true
+  },
+  "version": 66,
+  "immutableAppsScriptVersion": {
+    "version": 66,
+    "files": 74,
+    "sourceCommit": "eb37175de7fc44ebd34b9d2bb93a7ec6b81f5764",
+    "bytesAndSha256": "PASS",
+    "missing": 0,
+    "extra": 0
   }
 }

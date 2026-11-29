@@ -6,9 +6,11 @@ Atualizado em 28/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 Cartões adicionais restritos aos cartões próprios, rótulo de acumulado e valor
 mensal separado; data digitável/calendário e edição na própria célula por duplo
-clique implementados e validados. Migração v19 aplicada preservando dados e ACL.
-Aplicação em preparação para publicação; produção/avaliação ainda v65.
-Ver [entrega](cartoes-edicao-inline-entrega.md).
+clique implementados, validados e publicados na **v66** em produção/avaliação.
+Migração v19 aplicada preservando dados e ACL; 74 fontes conferidas por clone
+independente, 48 casos de integração, 162 de edição/data e 90 de Cartões aprovados.
+Homologação de uso pendente. Ver [entrega](cartoes-edicao-inline-entrega.md) e
+[publicação](cartoes-edicao-inline-publicacao.json).
 
 ## Entrega vigente
 
@@ -18,7 +20,8 @@ de Rateios/Acertos/Painel/Metas foi publicada na v41; a correção da categoriza
 pessoal foi publicada separadamente na v42. O refinamento visual seguinte acrescenta
 Claro/Escuro/Sépia e componentes comuns na v44, preservando as regras da correção.
 O Painel oficial refinado foi publicado na v45. Produção e avaliação vigentes:
-**versão 65**, aceitando rateio com partes zero e preservando filtros por cartão/portador e participante do rateio,
+**versão 66**, com cartões próprios para adicionais, datas digitáveis e edição
+na célula, aceitando rateio com partes zero e preservando filtros por cartão/portador e participante do rateio,
 distribuição manual de rateios, indicação do valor faltante/
 excedente e quitação vinculada com créditos menos débitos do
 rateio pessoal no Painel, lista e modal. Mês/histórico seguem Saldo anterior.
@@ -31,7 +34,8 @@ cálculo global consistente, transferências previstas em Contas,
 recebíveis de rateio na previsão e mês/histórico seguindo a checkbox em todos os
 indicadores desta rodada. Preserva seletores de subcategoria acessíveis pelo
 teclado, fatura contextual e modais. Publicação conferida em
-`rateios-zero-publicacao.json`. A versão63 corrigiu filtros de cartões/participantes;
+`cartoes-edicao-inline-publicacao.json`. A versão65 permitiu partes zero no rateio;
+a versão63 corrigiu filtros de cartões/participantes;
 a versão62 preservou distribuição manual; a versão61 corrigiu quitação mensal/histórica;
 a versão60 corrigiu filtro/totais; a versão59 protegeu o aceite de rateios;
 a versão58 simplificou pagamentos de faturas;
@@ -172,7 +176,7 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** após a publicação, conferir o escopo titular/adicional,
+1. **Homologar a rodada:** conferir o escopo titular/adicional,
    mês/acumulado, digitação de datas e calendário, edição na célula por duplo clique,
    ícones na mesma linha, Enter/Esc, concorrência e exclusão confirmada. Conferir também 0%/100% e 100%/0%,
    parte zero em edição/rascunho, aprovação sem custo, parcelas/recorrências e
