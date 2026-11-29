@@ -14,6 +14,14 @@ function lancamentosNovoRegras_() {
   function negate(value){value=String(value);return value==='0'?'0':value[0]==='-'?value.slice(1):'-'+value;}
   function cents(value){return typeof value==='string'&&/^-?(0|[1-9]\d*)$/.test(value)&&value.length<=32;}
   function money(value){if(!cents(String(value)))return '—';const negative=String(value)[0]==='-';let s=negative?String(value).slice(1):String(value);s=s.padStart(3,'0');return(negative?'− ':'')+'R$ '+s.slice(0,-2).replace(/\B(?=(\d{3})+(?!\d))/g,'.')+','+s.slice(-2);}
+  function dateISO(value){
+    if(typeof value!=='string')return null;let v=value.trim(),m;
+    if((m=v.match(/^(\d{2})\/(\d{2})\/(\d{4})$/)))v=m[3]+'-'+m[2]+'-'+m[1];
+    else if((m=v.match(/^(\d{2})(\d{2})(\d{4})$/)))v=m[3]+'-'+m[2]+'-'+m[1];
+    if(!/^[1-9]\d{3}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/.test(v))return null;
+    const d=new Date(v+'T12:00:00Z');return !isNaN(d.getTime())&&d.toISOString().slice(0,10)===v?v:null;
+  }
+  function dateDisplay(value){const iso=dateISO(value);return iso?iso.split('-').reverse().join('/'):String(value||'');}
   function clean(input){const f={};for(const key of dimensions)f[key]=String(input&&input[key]||'');f.search=String(input&&input.search||'').trim().toLocaleLowerCase('pt-BR');return f;}
   function matches(row,f,except){
     for(const key of dimensions)if(key!==except&&f[key]&&String(row[key]||'')!==f[key]&&!(key==='category'&&(row.categoryPath||[]).indexOf(f[key])>=0)&&!(key==='participant'&&(row.participantIds||[]).indexOf(f[key])>=0))return false;
@@ -88,5 +96,5 @@ function lancamentosNovoRegras_() {
   }
   function categoryLabel(category,categories){if(!category)return '';if(!category.parent)return category.name;const parent=(categories||[]).find(c=>c.id===category.parent);return category.name+(parent?' (subcategoria de '+parent.name+')':' (subcategoria)');}
   function query(rows,input){const f=clean(input),filtered=windowRows(rows,f).filter(r=>matches(r,f));return {rows:filtered,filters:f,options:facets(rows,f),summary:summarize(filtered)};}
-  return {rateioStatement:rateioStatement,rateioTotals:rateioTotals,rateioBalances:rateioBalances,spendingRows:spendingRows,availability:availability,periodAvailability:periodAvailability,categoryLabel:categoryLabel,windowRows:windowRows,dimensions:dimensions,add:add,compare:compare,multiply:multiply,negate:negate,cents:cents,money:money,clean:clean,matches:matches,facets:facets,valid:valid,normalize:normalize,summarize:summarize,query:query};
+  return {dateISO:dateISO,dateDisplay:dateDisplay,rateioStatement:rateioStatement,rateioTotals:rateioTotals,rateioBalances:rateioBalances,spendingRows:spendingRows,availability:availability,periodAvailability:periodAvailability,categoryLabel:categoryLabel,windowRows:windowRows,dimensions:dimensions,add:add,compare:compare,multiply:multiply,negate:negate,cents:cents,money:money,clean:clean,matches:matches,facets:facets,valid:valid,normalize:normalize,summarize:summarize,query:query};
 }

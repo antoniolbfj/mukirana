@@ -1,0 +1,233 @@
+{
+  "status": "implemented and tested; application publication pending",
+  "plannedVersion": 66,
+  "productionVersion": 65,
+  "runtimeChanged": [
+    "Cartoes_Novo_Client.html",
+    "Cartoes_Novo_Controller.js",
+    "Lancamentos_Hub_Client.html",
+    "Lancamentos_Novo_Client.html",
+    "Lancamentos_Novo_Regras.js",
+    "Rateios_Novo_Client.html"
+  ],
+  "migration": "20261129003757_cartoes_v19_own_scope_month",
+  "migrationApplied": true,
+  "productionFinancialWrites": 0,
+  "financialPreservation": "full-row hashes of eight existing financial/configuration tables asserted within migration transaction",
+  "remoteFunctionVerification": {
+    "functions": 6,
+    "exactTargetedChanges": true,
+    "invokerAndServicePermissionsPreserved": true,
+    "sameSecurityAdvisors": true
+  },
+  "backend": {
+    "checks": 48,
+    "result": "PASS"
+  },
+  "cardBrowser": [
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "role": "owner",
+      "checks": 4,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "role": "additional",
+      "checks": 6,
+      "result": "PASS"
+    }
+  ],
+  "regressions": {
+    "rateios": 63,
+    "filters": 41,
+    "availability": 19,
+    "totals": 21,
+    "installmentArithmetic": 207,
+    "zeroParticipationPhoneDark": 16,
+    "cartoesGateway": "PASS"
+  },
+  "renderedBundleSyntax": {
+    "bundles": 8,
+    "scripts": 14,
+    "result": "PASS"
+  },
+  "homologation": "pending authenticated user test",
+  "inlineBrowser": [
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "checks": 18,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "checks": 18,
+      "result": "PASS"
+    }
+  ],
+  "inlineBrowserChecks": 162,
+  "cardBrowserChecks": 90,
+  "remoteProductionCase": {
+    "monthlyEqualsOwnCards": true,
+    "historyExposesSelectedMonthSeparately": true,
+    "detailOnlyOwnCards": true
+  }
+}

@@ -1,15 +1,14 @@
 # Pendências da base atual — Mukirana
 
-Atualizado em 27/11/2026. Supabase `wcczkultokrypdfimbsh`.
+Atualizado em 28/11/2026. Supabase `wcczkultokrypdfimbsh`.
 
 ## Correção mais recente
 
-Rateios 0%/100% e 100%/0% implementados, validados e publicados na **v65** em
-produção/avaliação, incluindo tela, gravação, aprovação, parcelamentos e recorrências.
-Migração aplicada com dados financeiros existentes e permissões preservados.
-74 fontes conferidas por clone independente; 66 verificações de backend, 144 de
-interface, 207 do cálculo de parcelas e 162 regressões aprovadas. Homologação de uso
-pendente. Ver [entrega](rateios-zero-entrega.md) e [publicação](rateios-zero-publicacao.json).
+Cartões adicionais restritos aos cartões próprios, rótulo de acumulado e valor
+mensal separado; data digitável/calendário e edição na própria célula por duplo
+clique implementados e validados. Migração v19 aplicada preservando dados e ACL.
+Aplicação em preparação para publicação; produção/avaliação ainda v65.
+Ver [entrega](cartoes-edicao-inline-entrega.md).
 
 ## Entrega vigente
 
@@ -173,7 +172,9 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** após a publicação, conferir também 0%/100% e 100%/0%,
+1. **Homologar a rodada:** após a publicação, conferir o escopo titular/adicional,
+   mês/acumulado, digitação de datas e calendário, edição na célula por duplo clique,
+   ícones na mesma linha, Enter/Esc, concorrência e exclusão confirmada. Conferir também 0%/100% e 100%/0%,
    parte zero em edição/rascunho, aprovação sem custo, parcelas/recorrências e
    quitação parcial/total sem duplicidade. Conferir também filtros por cartão
    titular/adicional e participante, combinações, competência/histórico, visões
