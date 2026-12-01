@@ -1,7 +1,6 @@
 {
-  "status": "implemented and tested; application publication pending",
-  "plannedVersion": 67,
-  "productionVersion": 66,
+  "status": "published and independently verified",
+  "productionVersion": 67,
   "runtimeChanged": [
     "Rateios_Novo_Client.html",
     "Rateios_Novo_Controller.js"
@@ -90,5 +89,14 @@
     "scripts": 14,
     "result": "PASS"
   },
-  "homologation": "pending authenticated user test"
+  "homologation": "pending authenticated user test",
+  "version": 67,
+  "immutableAppsScriptVersion": {
+    "version": 67,
+    "files": 74,
+    "sourceCommit": "6093b05ea852f22c3a38211305cbe9ca5e60a944",
+    "bytesAndSha256": "PASS",
+    "missing": 0,
+    "extra": 0
+  }
 }

@@ -7,8 +7,10 @@ Atualizado em 01/12/2026. Supabase `wcczkultokrypdfimbsh`.
 Pagamentos sucessivos de rateio implementados e validados: Novo pagamento não
 é substituído por pendência antiga, valor/data editáveis e saldo devedor/zero/crédito
 conforme os pagamentos. Confirmação do credor conserva o mesmo acerto. Migração
-v20 aplicada sem reescrita financeira; aplicação em preparação para publicação,
-produção/avaliação ainda v66. Ver [entrega](rateios-pagamentos-entrega.md).
+v20 aplicada sem reescrita financeira; publicada na **v67** em produção/avaliação.
+74 fontes conferidas por clone independente, 78 casos de integração, 108 de interface
+e 144 regressões aprovados. Homologação de uso pendente.
+Ver [entrega](rateios-pagamentos-entrega.md) e [publicação](rateios-pagamentos-publicacao.json).
 
 ## Entrega vigente
 
@@ -18,7 +20,8 @@ de Rateios/Acertos/Painel/Metas foi publicada na v41; a correção da categoriza
 pessoal foi publicada separadamente na v42. O refinamento visual seguinte acrescenta
 Claro/Escuro/Sépia e componentes comuns na v44, preservando as regras da correção.
 O Painel oficial refinado foi publicado na v45. Produção e avaliação vigentes:
-**versão 66**, com cartões próprios para adicionais, datas digitáveis e edição
+**versão 67**, com pagamentos sucessivos de rateio e confirmações antigas separadas,
+cartões próprios para adicionais, datas digitáveis e edição
 na célula, aceitando rateio com partes zero e preservando filtros por cartão/portador e participante do rateio,
 distribuição manual de rateios, indicação do valor faltante/
 excedente e quitação vinculada com créditos menos débitos do
@@ -32,7 +35,8 @@ cálculo global consistente, transferências previstas em Contas,
 recebíveis de rateio na previsão e mês/histórico seguindo a checkbox em todos os
 indicadores desta rodada. Preserva seletores de subcategoria acessíveis pelo
 teclado, fatura contextual e modais. Publicação conferida em
-`cartoes-edicao-inline-publicacao.json`. A versão65 permitiu partes zero no rateio;
+`rateios-pagamentos-publicacao.json`. A versão66 ajustou cartões, data e edição na célula;
+a versão65 permitiu partes zero no rateio;
 a versão63 corrigiu filtros de cartões/participantes;
 a versão62 preservou distribuição manual; a versão61 corrigiu quitação mensal/histórica;
 a versão60 corrigiu filtro/totais; a versão59 protegeu o aceite de rateios;
@@ -230,7 +234,9 @@ Ver [quitação e filtro](rateios-quitacao-entrega.md).
    A prevenção de recebimento duplicado no aceite está implementada nesta rodada.
    Completar as pontas próprias de caixa ainda ausentes nos acertos existentes,
    sem recriar vínculos ou repetir o abatimento da dívida. Pagamentos complementares
-   legítimos permanecem distintos. A rotina geral de estorno continua pendente.
+   legítimos permanecem distintos. Revisar diferenças de data/competência dos
+   históricos identificadas no diagnóstico, preservando pagamentos reais.
+   A rotina geral de estorno continua pendente.
 4. **Relatórios configuráveis (REL-01 a REL-04):** motor de campos, dimensões,
    agrupamentos e cálculos, apresentação interativa, PDF e planilha com os mesmos
    resultados e limites de privacidade.

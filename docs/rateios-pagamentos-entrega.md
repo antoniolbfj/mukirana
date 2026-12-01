@@ -1,8 +1,11 @@
 # Pagamentos sucessivos de rateio
 
-Implementado e validado; aplicação em preparação para publicação. Migração
+Implementado, validado e publicado em produção/avaliação na **v67**, com 74 fontes
+idênticas por bytes/SHA-256 ao commit `6093b05`, conferidas por clone independente.
+Ver [publicação](rateios-pagamentos-publicacao.json) e
+[verificação](rateios-pagamentos-verificacao-v67.json). Migração
 `20261201135409_rateios_v20_multiple_payments` aplicada à base vigente sem
-reescrever registros financeiros. Produção/avaliação permanecem v66 até a promoção.
+reescrever registros financeiros. Homologação de uso pendente.
 
 O botão **Novo pagamento** fica disponível por pessoa, mesmo havendo uma ponta
 antiga a completar, saldo zerado ou crédito. Abre um acerto novo, com valor

@@ -6,7 +6,14 @@ aprimorar sua experiência de uso a partir dessa versão.
 
 ## Rodada atual
 
-Produção e avaliação na **v66**: adicionais consultam somente cartões próprios;
+Produção e avaliação na **v67**: rateios aceitam pagamentos sucessivos, parciais,
+integrais e excedentes. Novo pagamento tem valor/data editáveis e não é substituído
+por uma pendência antiga. Cada pagamento abate uma vez; confirmar o recebimento
+conserva o mesmo acerto. Históricos preservados; 74 fontes conferidas por clone
+independente. Homologação de uso pendente. Ver [entrega](docs/rateios-pagamentos-entrega.md)
+e [publicação](docs/rateios-pagamentos-publicacao.json).
+
+Base anterior **v66**: adicionais consultam somente cartões próprios;
 mês/acumulado fica explícito. Lançamentos aceita data digitada ou calendário e
 edita por duplo clique na própria célula, com Salvar/Cancelar/Excluir/Editar ao
 final da mesma linha. O formulário completo abre pelo ícone Editar. Dados
@@ -46,7 +53,7 @@ modal; o Painel inclui Saldo das contas e cards em uma ou duas colunas.
 O Painel segue cinco linhas e o saldo devedor do rateio respeita o fim do mês
 escolhido. **Ainda posso gastar** agora desconta os compromissos de rateio,
 sem repetir o desconto quando o pagamento é registrado. As subcategorias
-começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v66.
+começam pelo nome para permitir a busca pelo teclado. Produção/avaliação: v67.
 A disponibilidade respeita o mesmo escopo em todas as telas e inclui as previsões
 de recebimento dos rateios. Saldo anterior controla mês/histórico também nos
 cards de resultados. Os cards de Rateios mostram créditos menos débitos das partes e dos acertos
