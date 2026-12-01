@@ -1,16 +1,14 @@
 # Pendências da base atual — Mukirana
 
-Atualizado em 28/11/2026. Supabase `wcczkultokrypdfimbsh`.
+Atualizado em 01/12/2026. Supabase `wcczkultokrypdfimbsh`.
 
 ## Correção mais recente
 
-Cartões adicionais restritos aos cartões próprios, rótulo de acumulado e valor
-mensal separado; data digitável/calendário e edição na própria célula por duplo
-clique implementados, validados e publicados na **v66** em produção/avaliação.
-Migração v19 aplicada preservando dados e ACL; 74 fontes conferidas por clone
-independente, 48 casos de integração, 162 de edição/data e 90 de Cartões aprovados.
-Homologação de uso pendente. Ver [entrega](cartoes-edicao-inline-entrega.md) e
-[publicação](cartoes-edicao-inline-publicacao.json).
+Pagamentos sucessivos de rateio implementados e validados: Novo pagamento não
+é substituído por pendência antiga, valor/data editáveis e saldo devedor/zero/crédito
+conforme os pagamentos. Confirmação do credor conserva o mesmo acerto. Migração
+v20 aplicada sem reescrita financeira; aplicação em preparação para publicação,
+produção/avaliação ainda v66. Ver [entrega](rateios-pagamentos-entrega.md).
 
 ## Entrega vigente
 
@@ -176,7 +174,9 @@ inclui os lançamentos especiais e as faturas vinculadas. Datas existentes,
 pagamentos complementares e histórico permanecem preservados.
 Ver [quitação e filtro](rateios-quitacao-entrega.md).
 
-1. **Homologar a rodada:** conferir o escopo titular/adicional,
+1. **Homologar a rodada:** conferir novos pagamentos sucessivos de mesmo/diferente
+   valor/data, pendência antiga separada, quitação/excedente e confirmação sem novo
+   abatimento, inclusive reenvio após falha de resposta. Conferir o escopo titular/adicional,
    mês/acumulado, digitação de datas e calendário, edição na célula por duplo clique,
    ícones na mesma linha, Enter/Esc, concorrência e exclusão confirmada. Conferir também 0%/100% e 100%/0%,
    parte zero em edição/rascunho, aprovação sem custo, parcelas/recorrências e

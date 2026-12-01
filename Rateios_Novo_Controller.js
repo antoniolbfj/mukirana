@@ -8,6 +8,7 @@ const RateiosNovo_={
  if(r.date!==undefined){if(!ContasNova_.date(r.date))throw new Error('Data inválida.');out.date=r.date;}
  if(r.side!==undefined){if(['pay','receive'].indexOf(r.side)<0)throw new Error('Natureza inválida.');out.side=r.side;}
  if(r.approve!==undefined){if(typeof r.approve!=='boolean')throw new Error('Decisão inválida.');out.approve=r.approve;}
+ if(r.newPayment!==undefined){if(typeof r.newPayment!=='boolean')throw new Error('Operação de pagamento inválida.');out.newPayment=r.newPayment;}
  if(r.invoiceExisting!==undefined)out.invoiceExisting=r.invoiceExisting===true;
  if(r.reason!==undefined){if(typeof r.reason!=='string'||r.reason.length>500)throw new Error('Motivo inválido.');out.reason=r.reason.trim();}
  if(r.email!==undefined){if(typeof r.email!=='string'||r.email.length>254||!/^\S+@\S+\.\S+$/.test(r.email.trim()))throw new Error('Informe um e-mail válido.');out.email=r.email.trim().toLowerCase();}

@@ -1,0 +1,94 @@
+{
+  "status": "implemented and tested; application publication pending",
+  "plannedVersion": 67,
+  "productionVersion": 66,
+  "runtimeChanged": [
+    "Rateios_Novo_Client.html",
+    "Rateios_Novo_Controller.js"
+  ],
+  "migration": "20261201135409_rateios_v20_multiple_payments",
+  "migrationApplied": true,
+  "productionFinancialWrites": 0,
+  "financialPreservation": "full-row hashes asserted in the migration transaction",
+  "remoteFunctionVerification": {
+    "functions": 1,
+    "exactTargetedChanges": true,
+    "serviceOnlyInvokerAndAclPreserved": true,
+    "securityAdvisorsUnchanged": true
+  },
+  "backend": {
+    "checks": 78,
+    "result": "PASS",
+    "coverage": "six payments; same values and dates; partial/full/excess; old pending untouched; receipt confirms same ID once; month/history; link existing bank leg; replay/concurrent retry; invalid dates/amounts/permissions; no production DML"
+  },
+  "browser": [
+    {
+      "device": "desktop",
+      "theme": "claro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "escuro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "desktop",
+      "theme": "sepia",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "claro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "escuro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "tablet",
+      "theme": "sepia",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "claro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "escuro",
+      "checks": 12,
+      "result": "PASS"
+    },
+    {
+      "device": "phone",
+      "theme": "sepia",
+      "checks": 12,
+      "result": "PASS"
+    }
+  ],
+  "browserChecks": 108,
+  "regressions": {
+    "rateios": 63,
+    "filters": 41,
+    "availability": 19,
+    "totals": 21,
+    "result": "PASS"
+  },
+  "renderedBundleSyntax": {
+    "bundles": 8,
+    "scripts": 14,
+    "result": "PASS"
+  },
+  "homologation": "pending authenticated user test"
+}
